@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects</title>
+    <link rel="stylesheet" href="css/subjects.css">
+</head>
+<body>
+<h1>Subjects</h1>
+
+<div class="subjects-grid">
+  <% for (let subject of subjects) { %>
+    <div 
+      class="subject-card" 
+      onclick="window.location.href='/subjects/<%= subject._id %>'"
+    >
+      <div class="subject-icon"><%= subject.icon %></div>
+
+      <div class="subject-title"><%= subject.name %></div>
+
+      <div class="subject-desc">
+        <%= subject.description %>
+      </div>
+
+      <div class="subject-footer">
+        <div class="subject-stats">
+          📚 Topics • 📄 Resources
+        </div>
+        <span class="explore-btn">Explore →</span>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+</body>
+</html>
+

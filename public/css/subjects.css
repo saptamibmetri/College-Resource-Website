@@ -1,0 +1,77 @@
+body {
+      margin: 0;
+      padding: 30px;
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #020617, #020617);
+      color: #e5e7eb;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap:  30px;
+    }
+
+    .subject-card {
+      position: relative;
+      padding: 40px;
+      border-radius: 18px;
+      background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(2, 6, 23, 0.9)
+      );
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+.subject-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.8);
+}
+
+    .subject-icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .subject-title {
+      font-size: 25px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .subject-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .subject-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .subject-stats {
+      font-size: 13px;
+      color: #67e8f9;
+    }
+
+    .explore-btn {
+      font-size: 14px;
+      color: #22d3ee;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .explore-btn:hover {
+      text-decoration: underline;
+    }

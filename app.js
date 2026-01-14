@@ -3,11 +3,20 @@ const express = require("express")
 const app = express();
 const port = 8080;
 
+// Path //
+const path = require("path");
+
+// view engine
+app.set("view engine", "ejs");
+
+// views folder path
+app.set("views", path.join(__dirname, "views"));
+
 // MONGOOSE
 const mongoose = require("mongoose");
 
  // GET  ROUTES
- let route = require("./routes/subjects.routes");
+ let Subjectroute = require("./routes/subjects.routes");
 
 // MongoDB Connection
 main()
@@ -19,13 +28,17 @@ main()
   });
 
 async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/test');
+  await mongoose.connect('mongodb://127.0.0.1:27017/studyhub');
 }
 
-// Test Routes
-app.use('/subjects',route);
+// GET Routes
+
+app.use('/subjects',Subjectroute);
 
 // Server Start
 app.listen(port, () => {
   console.log(`Server running at ${port}`);
 });
+
+// public //
+app.use(express.static(path.join(__dirname, "public")));
