@@ -1,20 +1,38 @@
 body {
       margin: 0;
-      padding: 30px;
+     
+      padding-top: 0px;
+      
       font-family: "Inter", system-ui, sans-serif;
       background: radial-gradient(circle at top, #020617, #020617);
       color: #e5e7eb;
     }
 
-    h1 {
-      margin-bottom: 20px;
-      font-size: 28px;
-    }
+    .subjects-hero {
+  text-align: center;
+  padding: 20px 0px 0px;
+}
+
+.subjects-hero h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.subjects-hero h1 span {
+  color: #22d3ee;
+}
+
+.subjects-hero p {
+  color: #94a3b8;
+  max-width: 600px;
+  margin: 0 auto 5px;
+}
 
     .subjects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap:  30px;
+      gap:  45px;
+       padding: 30px;
     }
 
     .subject-card {
@@ -66,12 +84,16 @@ body {
     }
 
     .explore-btn {
-      font-size: 14px;
-      color: #22d3ee;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .explore-btn:hover {
-      text-decoration: underline;
-    }
+  font-size: 14px;
+  color: #22d3ee;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.1);
+  
+}
+  .explore-btn:hover {
+  background: rgba(34, 211, 238, 0.2);
+  text-decoration: none;
+}

@@ -3,6 +3,12 @@ const express = require("express")
 const app = express();
 const port = 8080;
 
+// ejs-mate //
+const ejsMate = require("ejs-mate");
+
+// // use ejs-locals for all ejs templates:
+// app.engine('ejs', engine);
+
 // Path //
 const path = require("path");
 
@@ -15,8 +21,6 @@ app.set("views", path.join(__dirname, "views"));
 // MONGOOSE
 const mongoose = require("mongoose");
 
- // GET  ROUTES
- let Subjectroute = require("./routes/subjects.routes");
 
 // MongoDB Connection
 main()
@@ -31,14 +35,22 @@ async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/studyhub');
 }
 
-// GET Routes
+// HOME PAGE ROUTE //
+let homeroute = require("./routes/home.routes");
+app.use("/",homeroute);
 
+ // GET user ROUTES
+ let Subjectroute = require("./routes/subjects.routes");
 app.use('/subjects',Subjectroute);
+
+ // admin user ROUTES
+const adminRoutes = require("./routes/admin.routes");
+app.use('/admin',adminRoutes)
+// public //
+app.use(express.static(path.join(__dirname, "public")));
 
 // Server Start
 app.listen(port, () => {
   console.log(`Server running at ${port}`);
 });
 
-// public //
-app.use(express.static(path.join(__dirname, "public")));

@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+body {
+background-color: black;
+  color: #e5e7eb;
+ 
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 70px ;
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #0f172a;
+   position: sticky;   /* 👈 makes it sticky */
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 600;
+  color: #22d3ee;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: #22d3ee;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-box input {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  background: #020617;
+  color: #e5e7eb;
+  outline: none;
+}
+
+.admin-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #22d3ee;
+  color: #22d3ee;
+  text-decoration: none;
+  font-weight: 500;
+}

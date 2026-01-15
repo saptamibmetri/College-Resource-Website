@@ -5,9 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subjects</title>
     <link rel="stylesheet" href="css/subjects.css">
+    
+    
 </head>
 <body>
-<h1>Subjects</h1>
+  <%- include("../includes/navbar") %>
+
+
+  <!-- HEADER -->
+  <section class="subjects-hero">
+    <h1>All <span>Subjects</span></h1>
+    <p>
+      Browse through our comprehensive collection of subjects and find the
+      resources you need.
+    </p>
+
+    
+  </section>
+
 
 <div class="subjects-grid">
   <% for (let subject of subjects) { %>
