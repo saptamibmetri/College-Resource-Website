@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Subjects</title>
+  <link rel="stylesheet" href="/css/adminsub.css">
+</head>
+<body>
+
+  <div class="admin-header">
+    <h1>📚 Manage Subjects</h1>
+    <a href="/admin/subject/new" class="btn btn-primary">+ Add Subject</a>
+  </div>
+
+  <div class="subjects-grid">
+    <% for (let subject of subjects) { %>
+      <div class="subject-card">
+
+        <div class="subject-icon"><%= subject.icon %></div>
+        <div class="subject-title"><%= subject.name %></div>
+
+        <div class="card-actions">
+          <a href="/admin/subject/<%= subject._id %>/edit" class="btn">Edit</a>
+          <a href="/admin/subject/<%= subject._id %>/topics/new" class="btn">Add Topic</a>
+
+          <form action="/admin/subject/<%= subject._id %>?_method=DELETE" method="POST">
+            <button class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>

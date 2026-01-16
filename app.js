@@ -2,7 +2,7 @@
 const express = require("express")
 const app = express();
 const port = 8080;
-
+app.use(express.urlencoded({ extended: true }));
 // ejs-mate //
 const ejsMate = require("ejs-mate");
 
@@ -41,16 +41,22 @@ app.use("/",homeroute);
 
  // GET user ROUTES
  let Subjectroute = require("./routes/subjects.routes");
-app.use('/subjects',Subjectroute);
+app.use('/subject',Subjectroute);
 
- // admin user ROUTES
-const adminRoutes = require("./routes/admin.routes");
-app.use('/admin',adminRoutes)
+ // admin  ROUTES
+const adminSubjects = require("./routes/admin/adminSubjects.routes");
+app.use('/admin/subject',adminSubjects)
+
+
 // public //
 app.use(express.static(path.join(__dirname, "public")));
+
+
 
 // Server Start
 app.listen(port, () => {
   console.log(`Server running at ${port}`);
 });
+
+
 

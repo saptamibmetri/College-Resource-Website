@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Subject | StudyHub</title>
+  <link rel="stylesheet" href="/css/subjectnew.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- LEFT : ADD SUBJECT -->
+  <div class="card">
+    <h2>➕ Add New Subject</h2>
+    <p class="muted">Create a new subject category for resources.</p>
+
+    <form action="/admin/subject" method="POST" class="form">
+
+      <label>Subject Name</label>
+      <input type="text" name="name" placeholder="e.g. Computer Science" required>
+
+      <label>Icon (Emoji)</label>
+      <input type="text" name="icon" placeholder="e.g. 💻">
+
+      <label>Description</label>
+      <textarea name="description" placeholder="Brief description of the subject..."></textarea>
+
+      <button class="btn-primary">Create Subject</button>
+    </form>
+  </div>
+
+  <!-- RIGHT : EXISTING SUBJECTS -->
+  <div class="card">
+    <h2>📚 Existing Subjects</h2>
+    <p class="muted">Manage your current subjects.</p>
+
+    <div class="subject-list">
+      <% for (let subject of subjects) { %>
+        <div class="subject-item">
+          <div class="left">
+            <span class="icon"><%= subject.icon %></span>
+            <div>
+              <h4><%= subject.name %></h4>
+              <small><%= subject.resources?.length || 0 %> resources</small>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="/admin/subject/<%= subject._id %>/edit">✏️</a>
+            <form action="/admin/subject/<%= subject._id %>?_method=DELETE" method="POST">
+              <button class="danger">🗑️</button>
+            </form>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
+
+</body>
+</html>

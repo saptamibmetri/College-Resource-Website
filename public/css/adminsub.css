@@ -1,0 +1,99 @@
+/* ===== Global ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background: #000000;
+  color: #e5e7eb;
+}
+
+/* ===== Header ===== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+}
+
+.admin-header h1 {
+  font-size: 26px;
+}
+
+/* ===== Grid ===== */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  padding: 40px;
+}
+
+/* ===== Card ===== */
+.subject-card {
+  background: linear-gradient(145deg, #020617, #020617);
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.subject-card:hover {
+  transform: translateY(-6px);
+  border-color: #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.15);
+}
+
+/* ===== Icon ===== */
+.subject-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+/* ===== Title ===== */
+.subject-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* ===== Actions ===== */
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 10px;
+  background: #1e293b;
+  color: #e5e7eb;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: #22d3ee;
+  color: #020617;
+}
+
+/* Primary */
+.btn-primary {
+  background: linear-gradient(90deg, #22d3ee, #38bdf8);
+  color: #020617;
+  font-weight: 600;
+}
+
+/* Danger */
+.btn-danger {
+  background: #7f1d1d;
+}
+
+.btn-danger:hover {
+  background: #ef4444;
+  color: #020617;
+}
