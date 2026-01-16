@@ -19,7 +19,10 @@ body {
 }
 
 .subjects-hero h1 span {
-  color: #22d3ee;
+   background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  background-clip: text;            /* Standard (future) */
+  -webkit-background-clip: text;    /* Required for now */
+  color: transparent;
 }
 
 .subjects-hero p {

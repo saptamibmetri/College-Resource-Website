@@ -3,12 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home</title>
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <div class="container">
     <%- include("./includes/navbar") %>
+    <section class="hero">
+  <span class="badge">✨ Your Learning Journey Starts Here</span>
+
+  <h1>
+    Access Quality <br />
+    <span>Study Resources</span>
+  </h1>
+
+  <p>
+    Discover a comprehensive collection of PDFs, presentations, and video
+    tutorials organized by subject and topic. Learn smarter, not harder.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="/subjects" class="btn-secondary">📘 View Subjects</a>
+  </div>
+
+  <!-- <div class="stats">
+    <div>
+      <h2>500+</h2>
+      <span>Resources</span>
     </div>
+    <div>
+      <h2>20+</h2>
+      <span>Subjects</span>
+    </div>
+    <div>
+      <h2>50+</h2>
+      <span>Topics</span>
+    </div>
+    <div>
+      <h2>10K+</h2>
+      <span>Downloads</span>
+    </div>
+  </div> -->
+</section>
+    </div>
+
+  <%- include("./includes/footer") %>
 </body>
 </html>

@@ -5,7 +5,7 @@
   font-family: "Inter", sans-serif;
 }
 body {
-background-color: black;
+background-color: rgba(0, 0, 0, 0.37);
   color: #e5e7eb;
  
 }
@@ -25,12 +25,20 @@ background-color: black;
   z-index: 1000;
 }
 
-.logo {
+.logonav{
   font-size: 25px;
   font-weight: 600;
-  color: #22d3ee;
+    background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  background-clip: text;            /* Standard (future) */
+  -webkit-background-clip: text;    /* Required for now */
+  color: transparent;
 }
 
+.nav-left{
+  font-size: 25px;
+  color: white;
+  
+}
 .nav-links {
   list-style: none;
   display: flex;
@@ -54,14 +62,6 @@ background-color: black;
   gap: 15px;
 }
 
-.search-box input {
-  padding: 8px 14px;
-  border-radius: 20px;
-  border: none;
-  background: #020617;
-  color: #e5e7eb;
-  outline: none;
-}
 
 .admin-btn {
   padding: 8px 16px;

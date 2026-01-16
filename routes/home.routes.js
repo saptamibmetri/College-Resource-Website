@@ -4,7 +4,7 @@ const Subject = require("../models/subjects");
 // GET all posts
 
 router.get("/", async (req, res) => {
-      res.render("home.ejs")
+      res.render("home.ejs",)
 });
 
 module.exports = router;
