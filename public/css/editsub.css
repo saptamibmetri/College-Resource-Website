@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  /* background:
+    radial-gradient(1000px circle at top left, #0f2a35 0%, #020617 45%),
+    radial-gradient(800px circle at bottom right, #06242e 0%, #020617 60%),
+    #020617; */
+    background: radial-gradient(circle at top, #020617, #020617);
+  color: #e5e7eb;
+}
+
+/* Layout */
+.admin-container {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 720px;
+  padding: 2.5rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(2,6,23,.95));
+  border: 1px solid rgba(148,163,184,.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+
+/* Headings */
+.card h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.8rem;
+  display: flex;
+  gap: .5rem;
+}
+
+.muted {
+  color: #94a3b8;
+  margin-bottom: 2rem;
+  font-size: .95rem;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+label {
+  font-size: .9rem;
+  color: #94a3b8;
+}
+
+/* Inputs */
+input,
+textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,.12);
+  background: rgba(2,6,23,.7);
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 2px rgba(45,212,191,.15);
+}
+
+/* Button */
+.btn-primary {
+  margin-top: 18px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: transparent;
+  color: #22d3ee;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  
+}
+
+.btn-primary:hover {
+  background: rgba(34, 211, 238, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .card {
+    padding: 2rem 1.5rem;
+  }
+}

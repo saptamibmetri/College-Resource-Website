@@ -6,5 +6,4 @@ const Subject = require("../models/subjects");
 router.get("/", async (req, res) => {
       res.render("home.ejs",)
 });
-
 module.exports = router;

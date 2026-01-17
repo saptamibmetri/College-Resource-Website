@@ -4,6 +4,7 @@ const router = express.Router();
 const Subject = require("../../models/subjects");
 
 
+
 router.get("/",async (req,res)=>{
     const subjects = await Subject.find({});
     res.render("admin/adminSub.ejs",{subjects})
@@ -17,7 +18,7 @@ router.get("/new" , async (req,res)=>{
 
 router.post("/",async(req,res)=>{
     let {name,icon,description} =req.body;
-    let newdata = new Subject({
+    let newdata = await new Subject({
         name : name , 
         icon : icon ,
         description :description
@@ -32,6 +33,29 @@ router.post("/",async(req,res)=>{
     res.redirect("/admin/subject")
 })
 
+router.get("/:id/edit", async(req,res)=>{
+    let {id}= req.params;
+    let subject = await Subject.findById(id)
+    res.render("admin/editsub.ejs",{subject})
+})
+
+router.put("/:id", async (req, res) => {
+  const { id } = req.params;
+  const { name, icon, description } = req.body;
+  await Subject.findByIdAndUpdate(id, {
+    name,
+    icon,
+    description
+  });
+  res.redirect("/admin/subject");
+
+});
+
+router.delete("/:id", async (req,res)=>{
+    const {id} = req.params;
+    let subject = await Subject.findByIdAndDelete(id);
+    res.redirect("/admin/subject");
+})
 
 module.exports = router;
 

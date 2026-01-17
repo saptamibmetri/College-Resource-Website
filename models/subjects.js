@@ -17,7 +17,6 @@ const subjectSchema = new Schema(
       type: String,
       trim: true,
       required : true
-  
     }
     
   },{ timestamps: true }

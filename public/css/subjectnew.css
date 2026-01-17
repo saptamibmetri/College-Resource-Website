@@ -2,7 +2,7 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  background-color: black;
+  background: radial-gradient(circle at top, #020617, #020617);
   color: #e5e7eb;
 }
 

@@ -3,6 +3,10 @@ const express = require("express")
 const app = express();
 const port = 8080;
 app.use(express.urlencoded({ extended: true }));
+// Methodoverride //
+const methodOverride = require("method-override");
+app.use(methodOverride("_method"));
+
 // ejs-mate //
 const ejsMate = require("ejs-mate");
 
@@ -43,9 +47,13 @@ app.use("/",homeroute);
  let Subjectroute = require("./routes/subjects.routes");
 app.use('/subject',Subjectroute);
 
- // admin  ROUTES
+ // admin subject ROUTES
 const adminSubjects = require("./routes/admin/adminSubjects.routes");
 app.use('/admin/subject',adminSubjects)
+// admin module ROUTES
+const adminModule = require("./routes/admin/adminModules.routes");
+app.use('/admin/subject',adminModule)
+
 
 
 // public //
