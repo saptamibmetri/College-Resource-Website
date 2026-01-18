@@ -24,7 +24,7 @@
       <h2>Add New Module</h2>
       <p class="card-desc">Create a new module under this subject.</p>
 
-      <form action="/admin/<%= subject._id %>/module" method="POST">
+      <form action="/admin/subject/<%= subject._id %>/module/new" method="POST">
         <label>Subject</label>
         <input type="text" value="<%= subject.name %>" disabled />
 
@@ -61,9 +61,16 @@
             <a class="btn-primary" href="/admin/module/<%= module._id %>/resources" title="Add Resource">Add Resource</a>
 
             <!-- Edit -->
-            <a href="/admin/module/<%= module._id %>/edit" title="Edit Module">✏️</a>
+            <a href="/admin/subject/module/<%= module._id %>/edit" title="Edit Module">✏️</a>
             <!-- Delete -->
-            <a href="/admin/module/<%= module._id %>/delete" title="Delete Module">🗑️</a>
+            <form
+                action="/admin/subject/module/<%= module._id %>?_method=DELETE"
+                method="POST"
+                class="inline-form"
+              >
+  <button type="submit" title="Delete Module">🗑️</button>
+</form>
+
           </div>
         </div>
       <% } %>

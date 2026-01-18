@@ -52,7 +52,7 @@ const adminSubjects = require("./routes/admin/adminSubjects.routes");
 app.use('/admin/subject',adminSubjects)
 // admin module ROUTES
 const adminModule = require("./routes/admin/adminModules.routes");
-app.use('/admin/subject',adminModule)
+app.use('/admin/subject/',adminModule)
 
 
 

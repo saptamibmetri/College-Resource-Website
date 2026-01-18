@@ -20,4 +20,4 @@ const moduleSchema = new Schema(
 );
 
 module.exports =
-  mongoose.models.Module || mongoose.model("Module", moduleSchema);
+mongoose.models.Module || mongoose.model("Module", moduleSchema);

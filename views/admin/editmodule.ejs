@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Module</title>
+
+  <!-- reuse your existing admin css -->
+  <link rel="stylesheet" href="/css/editmodule.css" />
+</head>
+
+<body>
+
+  <div class="card" style="max-width: 600px; margin: auto;">
+
+    <h1>Edit Module</h1>
+    <p class="card-desc">
+      Update the module name below.
+    </p>
+
+    <form
+      action="/admin/subject/module/<%= module._id %>?_method=PUT"
+      method="POST"
+    >
+      <label>Module Name</label>
+      <input
+        type="text"
+        name="modulename"
+        value="<%= module.modulename %>"
+        placeholder="Enter module name"
+        required
+      />
+
+      <button type="submit">Update Module</button>
+    </form>
+
+  </div>
+
+</body>
+</html>
