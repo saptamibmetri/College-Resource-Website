@@ -39,6 +39,9 @@ async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/studyhub');
 }
 
+// public //
+app.use(express.static(path.join(__dirname, "public")));
+
 // HOME PAGE ROUTE //
 let homeroute = require("./routes/home.routes");
 app.use("/",homeroute);
@@ -53,6 +56,11 @@ app.use('/admin/subject',adminSubjects)
 // admin module ROUTES
 const adminModule = require("./routes/admin/adminModules.routes");
 app.use('/admin/subject/',adminModule)
+
+// admin resource ROUTES
+const adminResource = require("./routes/admin/adminResources.routes");
+app.use('/admin/module',adminResource)
+
 
 
 

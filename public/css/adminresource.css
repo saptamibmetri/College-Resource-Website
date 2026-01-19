@@ -1,0 +1,151 @@
+/* ===== PAGE ===== */
+.admin-page {
+  padding: 2rem;
+  background: radial-gradient(circle at top, #020617, #000);
+  min-height: 100vh;
+  color: #e5e7eb;
+}
+
+/* ===== HEADER ===== */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.subject-title {
+  font-size: 2rem;
+}
+
+.module-title {
+  color: #94a3b8;
+}
+
+/* ===== GRID ===== */
+.resource-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* ===== COLUMN ===== */
+.resource-column {
+  background: rgba(2, 6, 23, 0.7);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15);
+}
+
+.column-title {
+  margin-bottom: 1rem;
+}
+
+/* ===== RESOURCE ITEM ===== */
+.resource-item {
+  background: linear-gradient(180deg, #020617, #020617cc);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.resource-info h3 {
+  margin: 0.4rem 0;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+/* ===== TYPE BADGE ===== */
+.resource-type {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.resource-type.doc {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.resource-type.youtube {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* ===== ACTIONS (INLINE FIX) ===== */
+.resource-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+/* Make delete form inline */
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.inline-form button {
+  margin: 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.view {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.btn.edit {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.btn.delete {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== ADD BUTTONS ===== */
+.add-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.add-btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.add-btn.doc {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.add-btn.youtube {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.add-btn:hover {
+  opacity: 0.85;
+}
