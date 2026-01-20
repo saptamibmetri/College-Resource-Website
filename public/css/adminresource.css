@@ -1,21 +1,35 @@
+
+/* ===== RESET (FIX WHITE BORDER ISSUE) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 /* ===== PAGE ===== */
 .admin-page {
-  padding: 2rem;
-  background: radial-gradient(circle at top, #020617, #000);
   min-height: 100vh;
+  padding: 2.5rem;
+  background: radial-gradient(circle at top, #020617, #000 70%);
+  
   color: #e5e7eb;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 /* ===== HEADER ===== */
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
 }
 
 .subject-title {
-  font-size: 2rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  
 }
 
 .module-title {
+  margin-top: 0.4rem;
   color: #94a3b8;
 }
 
@@ -24,31 +38,49 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
+  
 }
 
 /* ===== COLUMN ===== */
 .resource-column {
-  background: rgba(2, 6, 23, 0.7);
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15);
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 23, 0.9),
+    rgba(2, 6, 23, 0.7)
+  );
+  border-radius: 18px;
+  padding: 1.6rem;
+ box-shadow:
+    0 0 0 1px rgba(56, 190, 248, 0.356),
+    0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .column-title {
-  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  margin-bottom: 1.2rem;
 }
 
-/* ===== RESOURCE ITEM ===== */
+/* ===== RESOURCE CARD ===== */
 .resource-item {
-  background: linear-gradient(180deg, #020617, #020617cc);
-  border-radius: 14px;
-  padding: 1rem 1.2rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+  background: linear-gradient(
+    135deg,
+    rgba(2, 6, 23, 0.95),
+    rgba(2, 6, 23, 0.75)
+  );
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.2rem;
+border: 1px dashed rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.12),
+    0 10px 30px rgba(0, 0, 0, 0.55);
+    
 }
 
+/* ===== INFO ===== */
 .resource-info h3 {
   margin: 0.4rem 0;
+  font-size: 1.05rem;
 }
 
 .description {
@@ -59,93 +91,94 @@
 /* ===== TYPE BADGE ===== */
 .resource-type {
   display: inline-block;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.7rem;
   font-size: 0.7rem;
   border-radius: 999px;
   font-weight: 600;
 }
 
 .resource-type.doc {
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.18);
   color: #38bdf8;
 }
 
 .resource-type.youtube {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.18);
   color: #ef4444;
 }
 
 /* ===== ACTIONS (INLINE FIX) ===== */
 .resource-actions {
   display: flex;
+  
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
 }
 
-/* Make delete form inline */
+/* make delete form inline */
+
 .inline-form {
   display: inline;
   margin: 0;
 }
 
-.inline-form button {
-  margin: 0;
-}
-
 /* ===== BUTTONS ===== */
 .btn {
-  padding: 0.4rem 0.8rem;
-  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
   font-size: 0.8rem;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .btn.view {
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.18);
   color: #38bdf8;
 }
 
 .btn.edit {
-  background: rgba(34, 197, 94, 0.15);
+  background: rgba(34, 197, 94, 0.18);
   color: #22c55e;
 }
 
 .btn.delete {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.18);
   color: #ef4444;
-}
-
-.btn:hover {
-  opacity: 0.85;
 }
 
 /* ===== ADD BUTTONS ===== */
 .add-actions {
   display: flex;
   justify-content: space-between;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 .add-btn {
   padding: 0.8rem 1.6rem;
-  border-radius: 12px;
+  border-radius: 14px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .add-btn.doc {
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.18);
   color: #38bdf8;
 }
 
 .add-btn.youtube {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.18);
   color: #ef4444;
 }
 
 .add-btn:hover {
-  opacity: 0.85;
+  opacity: 0.9;
 }

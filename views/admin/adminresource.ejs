@@ -20,29 +20,27 @@
   <div class="resource-grid">
 
     <!-- ===== DOCUMENTS COLUMN ===== -->
-    <div class="resource-column">
+    <div class="resource-column ">
       <h2 class="column-title">📄 Documents</h2>
 
       <% for (const resource of resources) { %>
         <% if (resource.type === "doc") { %>
 
           <div class="resource-item">
-
             <div class="resource-info">
               <span class="resource-type doc">DOC</span>
               <h3><%= resource.tittle %></h3>
               <p class="description"><%= resource.description %></p>
             </div>
 
-            <div class="resource-actions">
+            <div class="resource-actions ">
               <a href="/<%= resource.filepath %>" target="_blank" class="btn view">View</a>
 
               <a href="/admin/resource/<%= resource._id %>/edit" class="btn edit">Edit</a>
 
-              <form
-                action="/admin/resource/<%= resource._id %>?_method=DELETE"
+              <form 
+                action="/admin/module/resource/<%= resource._id %>?_method=DELETE"
                 method="POST"
-                class="inline-form"
               >
                 <button class="btn delete">Delete</button>
               </form>
@@ -75,7 +73,7 @@
               <a href="/admin/resource/<%= resource._id %>/edit" class="btn edit">Edit</a>
 
               <form
-                action="/admin/resource/<%= resource._id %>?_method=DELETE"
+                action="/admin/module/resource/<%= resource._id %>?_method=DELETE"
                 method="POST"
                 class="inline-form"
               >
@@ -94,17 +92,17 @@
   <!-- ===== ADD BUTTONS ===== -->
   <div class="add-actions">
     <a
-      href="/admin/module/<%= modules._id %>/resource/new?type=doc"
+      href="/admin/module/<%= modules._id %>/resource/newdoc"
       class="add-btn doc"
     >
       ➕ Add Document
     </a>
 
     <a
-      href="/admin/module/<%= modules._id %>/resource/new?type=youtube"
+      href="/admin/module/<%= modules._id %>/resource/newlink"
       class="add-btn youtube"
     >
-      ➕ Add YouTube
+      ➕ Add Link
     </a>
   </div>
 

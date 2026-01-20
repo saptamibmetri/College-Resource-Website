@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add YouTube Resource</title>
+  <link rel="stylesheet" href="/css/adminresourcelink.css" />
+</head>
+<body>
+
+<div class="admin-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1 class="subject-title"><%= subject.name %></h1>
+    <p class="module-title">Module: <%= modules.modulename %></p>
+  </div>
+
+  <!-- FORM CARD -->
+  <form
+    action="/admin/module/<%= id %>/resource/newlink"
+    method="POST"
+    class="resource-form"
+  >
+
+    <!-- hidden fixed values -->
+    <input type="hidden" name="type" value="youtube" />
+    <input type="hidden" name="subjectid" value="<%= subject._id %>" />
+    <input type="hidden" name="moduleid" value="<%= modules._id %>" />
+
+    <!-- TYPE (DISABLED) -->
+    <label>Type</label>
+    <input type="text" value="YouTube" disabled />
+
+    <!-- TITLE -->
+    <label>Title</label>
+    <input type="text" name="tittle" placeholder="Enter video title" required />
+
+    <!-- DESCRIPTION -->
+    <label>Description</label>
+    <textarea
+      name="description"
+      placeholder="Short explanation of the video"
+      required
+    ></textarea>
+
+    <!-- YOUTUBE LINK -->
+    <label>YouTube URL</label>
+    <input
+      type="url"
+      name="youtube"
+      placeholder="https://www.youtube.com/watch?v=xxxxx"
+      required
+    />
+
+    <!-- SUBMIT -->
+    <button type="submit" class="btn-primary">
+      ➕ Add YouTube Resource
+    </button>
+
+  </form>
+
+</div>
+
+</body>
+</html>
+
+</body>
+</html>
