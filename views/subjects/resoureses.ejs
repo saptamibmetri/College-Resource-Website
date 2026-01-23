@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= subject.name %> | StudyHub</title>
+  <link rel="stylesheet" href="/css/moduleResources.css" />
+</head>
+<body>
+
+<%- include("../includes/navbar") %>
+<div class="container">
+<header class="page-header">
+  <h1><%= subject.icon %></h1>
+  <h1><%= subject.name %></h1>
+  <p><%= subject.description %></p>
+  <p class="subtitle">Select a module to view resources</p>
+</header>
+
+<!-- MODULE FILTER -->
+<div class="filter-bar">
+  <% modules.forEach(module => { %>
+    <button class="filter-btn" data-module="<%= module._id %>">
+      <%= module.modulename %>
+    </button>
+  <% }) %>
+</div>
+
+<h2 id="moduleTitle" class="module-title">Select a module</h2>
+
+<div class="content-grid">
+
+  <!-- DOCUMENTS -->
+  <section class="glass-card">
+    <h2>📄 Documents</h2>
+    <div id="docList" class="resource-list"></div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section class="glass-card">
+    <h2>▶️ YouTube</h2>
+    <div id="linkList" class="resource-list"></div>
+  </section>
+
+</div>
+</div>
+<script>
+  const resources = JSON.parse('<%- resources %>');
+
+  const buttons = document.querySelectorAll(".filter-btn");
+  const docList = document.getElementById("docList");
+  const linkList = document.getElementById("linkList");
+  const moduleTitle = document.getElementById("moduleTitle");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const moduleId = btn.dataset.module;
+      moduleTitle.innerText = btn.innerText;
+
+      docList.innerHTML = "";
+      linkList.innerHTML = "";
+
+      resources.forEach(r => {
+        // filter by module
+        if (String(r.moduleid) !== moduleId) return;
+
+        // 📄 DOC → DOWNLOAD ONLY
+        if (r.type === "doc") {
+          docList.insertAdjacentHTML("beforeend", `
+            <div class="resource-card">
+              <div>
+                <h3>${r.tittle}</h3>
+                <p>${r.description || ""}</p>
+              </div>
+              <a href="${r.filepath}" class="action-btn" download>
+                Download
+              </a>
+            </div>
+          `);
+        }
+
+        // ▶️ YOUTUBE → VIEW ONLY
+        if (r.type === "youtube") {
+          linkList.insertAdjacentHTML("beforeend", `
+            <div class="resource-card">
+              <div>
+                <h3>${r.tittle}</h3>
+                <p>${r.description || ""}</p>
+              </div>
+              <a href="${r.youtube}" target="_blank" class="watch">
+                Watch
+              </a>
+            </div>
+          `);
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

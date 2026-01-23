@@ -1,3 +1,6 @@
+
+
+require("dotenv").config();
 //- EXPRESS -//
 const express = require("express")
 const app = express();
@@ -6,6 +9,9 @@ app.use(express.urlencoded({ extended: true }));
 // Methodoverride //
 const methodOverride = require("method-override");
 app.use(methodOverride("_method"));
+
+
+
 
 // ejs-mate //
 const ejsMate = require("ejs-mate");
@@ -50,6 +56,10 @@ app.use("/",homeroute);
  let Subjectroute = require("./routes/subjects.routes");
 app.use('/subject',Subjectroute);
 
+// modules and resourses page /
+let Resourceroute = require("./routes/modules_resources.routes");
+app.use('/subject',Resourceroute)
+
  // admin subject ROUTES
 const adminSubjects = require("./routes/admin/adminSubjects.routes");
 app.use('/admin/subject',adminSubjects)
@@ -61,18 +71,15 @@ app.use('/admin/subject/',adminModule)
 const adminResource = require("./routes/admin/adminResources.routes");
 app.use('/admin/module',adminResource)
 
-
-
-
 // public //
 app.use(express.static(path.join(__dirname, "public")));
 
-
-
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // Server Start
 app.listen(port, () => {
   console.log(`Server running at ${port}`);
 });
+
 
 
 

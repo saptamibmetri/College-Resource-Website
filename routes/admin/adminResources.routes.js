@@ -4,6 +4,11 @@ const Module = require("../../models/module");
 const Subject = require("../../models/subjects");
 const Resource = require("../../models/resource");
 
+const upload = require("../../middleware/upload");
+const cloudinary = require("../../cloudinary");
+
+
+
 // router.get("/resource", async (req, res) => {
 //   const resources = await Resource.find()
 //     .populate("subjectid")
@@ -28,8 +33,60 @@ router.get("/:id/resource/newdoc", async (req, res) => {
   const { id } = req.params;
   const modules = await Module.findById(id);
   const subject = await Subject.findById(modules.subjectId);
-  res.render("admin/newresource.ejs", { modules, subject,type });
+  res.render("admin/newresource.ejs", { modules, subject,type ,id});
 });
+
+router.post(
+  "/:id/resource/newdoc",
+  upload.single("file"),
+  async (req, res) => {
+    let {id} = req.params;
+    try {
+      if (!req.file) {
+        return res.status(400).send("No file uploaded");
+      }
+
+      const uploadToCloudinary = () => {
+
+        return new Promise((resolve, reject) => {
+          
+          const stream = cloudinary.uploader.upload_stream(
+            {
+              resource_type: "raw",
+              folder: "studyhub/resources",
+            },
+            (error, result) => {
+              if (error) reject(error);
+              else resolve(result);
+            }
+          );
+
+          stream.end(req.file.buffer);
+        });
+      };
+
+      const uploadedFile = await uploadToCloudinary();
+
+      const resource = new Resource({
+        tittle: req.body.tittle,
+        description: req.body.description,
+        type: "doc",
+        filepath: uploadedFile.secure_url,
+        subjectid: req.body.subjectid,
+        moduleid: req.body.moduleid,
+      });
+
+      await resource.save();
+      res.redirect(`/admin/module/${id}/resource`);
+
+      
+    } catch (err) {
+      console.error("UPLOAD ERROR:", err);
+      res.status(500).send("Upload failed");
+    }
+  }
+);
+
 
 router.get("/:id/resource/newlink", async (req, res) => {
   
