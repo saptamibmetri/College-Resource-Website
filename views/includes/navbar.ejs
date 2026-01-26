@@ -1,28 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/css/navbar.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub</title>
+  <link rel="stylesheet" href="/css/navbar.css" />
 </head>
 <body>
-    <nav class="navbar">
-  <div class="nav-left">
-    🎓
-    <span class="logonav"> StudyHub</span>
-  </div>
 
-  <ul class="nav-links">
-    <li><a href="/" class="active">Home</a></li>
-    <li><a href="/subject">Subjects</a></li>
-    <li><a href="/resources">Resources</a></li>
-  </ul>
+  <nav class="navbar">
+    <div class="nav-left">
+      🎓 <span class="logonav">StudyHub</span>
+    </div>
 
-  <div class="nav-right">
-    <a href="/admin/subject" class="admin-btn">Admin</a>
-  </div>
-</nav>
+    <!-- ✅ Added ID here -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/subject">Subjects</a></li>
+      <li><a href="/resources">Resources</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="/admin/subject" class="admin-btn">Admin</a>
+    </div>
+
+    <!-- ✅ SINGLE hamburger -->
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+  </script>
 
 </body>
 </html>

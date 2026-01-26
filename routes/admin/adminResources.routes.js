@@ -153,4 +153,63 @@ let resource = await Resource.findById(id);
 })
 
 
+router.get("/resource/:id/editdoc",async(req,res)=>{
+  let {id} = req.params;
+  let resource = await Resource.findById(id);
+  let modules = await Module.findById(resource.moduleid);
+  let subject = await Subject.findById(resource.subjectid);
+  res.render("admin/editdoc",{modules,resource,subject})
+});
+
+router.put(
+  "/resource/:id/editdoc",
+  upload.single("file"),
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { tittle, description } = req.body;
+
+      let resource = await Resource.findById(id);
+      if (!resource) {
+        return res.status(404).send("Resource not found");
+      }
+
+      // Update basic fields
+      resource.tittle = tittle;
+      resource.description = description;
+
+      //  If a NEW file is uploaded, replace old one
+      if (req.file) {
+        const uploadToCloudinary = () => {
+          return new Promise((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream(
+              {
+                resource_type: "raw",
+                folder: "studyhub/resources",
+              },
+              (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+              }
+            );
+
+            stream.end(req.file.buffer);
+          });
+        };
+
+        const uploadedFile = await uploadToCloudinary();
+        resource.filepath = uploadedFile.secure_url;
+      }
+
+      await resource.save();
+
+      res.redirect(`/admin/module/${resource.moduleid}/resource`);
+    } catch (err) {
+      console.error("EDIT DOC ERROR:", err);
+      res.status(500).send("Document update failed");
+    }
+  }
+);
+
+
 module.exports = router;
