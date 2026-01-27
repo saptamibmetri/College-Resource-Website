@@ -12,23 +12,38 @@ const User = require("./models/user");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 
-
+app.use(express.json());
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const { default: MongoStore } = require('connect-mongo');
 const flash = require("connect-flash");
 
+const  dburl = process.env.ATLAS_URL
 
+const store = MongoStore.create({
+  mongoUrl:  process.env.ATLAS_URL,                 // MUST match mongoose URI
+  crypto: {
+    secret: process.env.SESSION_SECRET, // optional encryption
+  },
+  collectionName: "sessions",
+  touchAfter: 24 * 3600 // seconds
+});
+
+store.on("error", (e) => {
+    console.log("SESSION STORE ERROR", e);
+});
 
 const sessionOptions = {
-  secret: "mysupersecretcode", // 🔑 your secret key
+  store,
+  secret: process.env.SESSION_SECRET, // 🔑 your secret key
   resave: false,               // don't save session if unmodified
   saveUninitialized: true,     // save new sessions
   cookie: {
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
-    httpOnly: true,                  // can't be accessed by JS on client
-    secure: false                // set true only if using HTTPS
+    httpOnly: true,                  // can't be accessed by JS on client        
   }
 };
+
+
 
 app.use(session(sessionOptions));
 app.use(flash());
@@ -94,11 +109,19 @@ main()
   });
 
 async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/studyhub');
+  await mongoose.connect(dburl);
 }
+
 
 // public //
 app.use(express.static(path.join(__dirname, "public")));
+
+// user.routes.js
+// user.routes.js
+app.get("/", (req, res) => {
+  res.redirect("/home");
+});
+
 
 // HOME PAGE ROUTE //
 let homeroute = require("./routes/home.routes");
@@ -129,6 +152,11 @@ app.use('/admin/module',adminResource)
 
 const userroute  = require("./routes/admin/user.routes");
 app.use("/",userroute);
+
+app.use((req, res) => {
+  res.redirect("/home");
+});
+
 
 // public //
 app.use(express.static(path.join(__dirname, "public")));

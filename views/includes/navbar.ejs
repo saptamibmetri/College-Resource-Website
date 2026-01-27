@@ -9,24 +9,46 @@
 <body>
 
   <nav class="navbar">
-    <div class="nav-left">
-      🎓 <span class="logonav">NoteX</span>
-    </div>
+  <div class="nav-left">
+    🎓 <span class="logonav">NoteX</span>
+  </div>
 
-    <!-- ✅ Added ID here -->
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/home">Home</a></li>
-      <li><a href="/subject">Subjects</a></li>
-      <li><a href="/resources">Resources</a></li>
-    </ul>
- 
-    <div class="nav-right">
-      <a href="" class="admin-btn">Logout</a>
-    </div>
+  <!-- NAV LINKS -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/home">Home</a></li>
+    <li><a href="/subject">Subjects</a></li>
+     <% if (!currentUser) { %>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/signup">Signup</a></li>
+      <% }else { %>
+        <li><a href="/logout">Logout</a></li>
+      <% } %> %>
 
-    <!-- ✅ SINGLE hamburger -->
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  </nav>
+    <!-- MOBILE LOGIN / LOGOUT -->
+    <li class="mobile-auth">
+      <% if (!currentUser) { %>
+        <a href="/login" class="admin-btn">Login</a>
+       
+      <% } else { %>
+        <a href="/logout" class="admin-btn">Logout</a>
+      <% } %>
+    </li>
+  </ul>
+
+  <!-- DESKTOP LOGIN / LOGOUT -->
+  <div class="nav-right">
+    <% if (!currentUser) { %>
+      <a href="/login" class="admin-btn">Login</a>
+      
+    <% } else { %>
+      <a href="/logout" class="admin-btn">Logout</a>
+    <% } %>
+  </div>
+
+  <!-- HAMBURGER -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
 
   <script>
     function toggleMenu() {
