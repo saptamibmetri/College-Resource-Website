@@ -3,6 +3,11 @@ const router = express.Router();
 const Module = require("../../models/module");
 const Subject = require("../../models/subjects");
 
+const {isLoggedIn} = require("../../middleware/auth");
+const {isAdmin} = require("../../middleware/auth");
+router.use(isLoggedIn, isAdmin);
+
+
 router.get("/:id/module/new", async (req, res) => {
   const { id } = req.params; 
   let subject = await Subject.findById(id);

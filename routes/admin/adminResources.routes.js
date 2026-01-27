@@ -7,6 +7,13 @@ const Resource = require("../../models/resource");
 const upload = require("../../middleware/upload");
 const cloudinary = require("../../cloudinary");
 
+const {isLoggedIn} = require("../../middleware/auth");
+const {isAdmin} = require("../../middleware/auth");
+
+router.use(isLoggedIn, isAdmin);
+
+
+
 
 
 // router.get("/resource", async (req, res) => {

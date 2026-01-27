@@ -2,13 +2,14 @@
 const express = require("express");
 const router = express.Router();
 const Subject = require("../../models/subjects");
+const {isLoggedIn} = require("../../middleware/auth");
+const {isAdmin} = require("../../middleware/auth");
 
-
+router.use(isLoggedIn, isAdmin);
 
 router.get("/",async (req,res)=>{
     const subjects = await Subject.find({});
     res.render("admin/adminSub.ejs",{subjects})
-    
 });
 
 router.get("/new" , async (req,res)=>{

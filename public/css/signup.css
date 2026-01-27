@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.auth-container {
+ 
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  width: 350px;
+  border: 1px dashed rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.12),
+    0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.auth-container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-container label {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.auth-container input, 
+.auth-container select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #22d3ee33;
+  background: rgba(15,23,42,0.8);
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.auth-container button {
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #22d3ee;
+  color: #020617;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-container button:hover {
+  background: #67e8f9;
+}
+
+.error {
+  background: #f87171;
+  padding: 10px;
+  border-radius: 8px;
+  color: #020617;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+a{
+  color: #22d3ee;
+}
+
+.logonav{
+  font-size: 30px;
+  font-weight: 600;
+    background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  background-clip: text;            /* Standard (future) */
+  -webkit-background-clip: text;    /* Required for now */
+  color: transparent;
+  align-content: center;
+  display: flex;
+  justify-content: center;
+}
+
+.logo{
+  color: white;
+  
+
+}

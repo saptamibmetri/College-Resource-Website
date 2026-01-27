@@ -14,7 +14,6 @@ body {
 .admin-page {
   min-height: 100vh;
   padding: 2rem;
- 
   color: #e5e7eb;
   display: flex;
   flex-direction: column;
