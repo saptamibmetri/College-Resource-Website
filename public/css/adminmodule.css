@@ -201,20 +201,17 @@ color: #94a3b8;
   align-items: center;
   gap: 12px;
 }
-/* ===== RESPONSIVE ===== */
+
+/* ============================= */
+/* 📱 MOBILE (max-width: 768px) */
+/* ============================= */
 @media (max-width: 768px) {
 
   body {
     padding: 20px;
   }
 
-  /* Stack layout */
-  .page {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  /* Header text size */
+  /* Header */
   .page-header h1 {
     font-size: 24px;
   }
@@ -223,26 +220,87 @@ color: #94a3b8;
     font-size: 14px;
   }
 
-  /* Card spacing */
-  .card {
-    padding: 22px;
+  /* Layout → single column */
+  .page {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  /* Module item layout */
+  /* Cards */
+  .card {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+  }
+
+  /* Inputs */
+  input {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Buttons */
+  button,
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Module item */
   .module-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
   }
 
-  /* Action buttons wrap */
+  .module-info h4 {
+    font-size: 15px;
+  }
+
+  /* Actions stack */
   .actions {
     width: 100%;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 10px;
   }
 
-  .actions .btn {
+  .btn {
     font-size: 0.8rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
+/* ============================= */
+/* 📱 SMALL PHONES (max-width: 480px) */
+/* ============================= */
+@media (max-width: 480px) {
+
+  body {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
   }
 }
