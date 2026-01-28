@@ -47,38 +47,41 @@ router.post(
   "/:id/resource/newdoc",
   upload.single("file"),
   async (req, res) => {
-    let {id} = req.params;
+    let { id } = req.params;
+
     try {
       if (!req.file) {
         return res.status(400).send("No file uploaded");
       }
 
       const uploadToCloudinary = () => {
-
         return new Promise((resolve, reject) => {
-          
-          const stream = cloudinary.uploader.upload_stream(
+          cloudinary.uploader.upload_stream(
             {
               resource_type: "raw",
               folder: "studyhub/resources",
+              public_id: req.file.originalname.replace(/\.[^/.]+$/, ""),
             },
             (error, result) => {
               if (error) reject(error);
               else resolve(result);
             }
-          );
-
-          stream.end(req.file.buffer);
+          ).end(req.file.buffer);
         });
       };
 
       const uploadedFile = await uploadToCloudinary();
 
+      const downloadUrl = uploadedFile.secure_url.replace(
+        "/upload/",
+        "/upload/fl_attachment/"
+      );
+
       const resource = new Resource({
         tittle: req.body.tittle,
         description: req.body.description,
         type: "doc",
-        filepath: uploadedFile.secure_url,
+        filepath: downloadUrl, // ✅ FIXED
         subjectid: req.body.subjectid,
         moduleid: req.body.moduleid,
       });
@@ -86,7 +89,6 @@ router.post(
       await resource.save();
       res.redirect(`/admin/module/${id}/resource`);
 
-      
     } catch (err) {
       console.error("UPLOAD ERROR:", err);
       res.status(500).send("Upload failed");
