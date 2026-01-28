@@ -30,6 +30,8 @@ font-weight: 500;
 
 /* ===== LAYOUT ===== */
 .page {
+  display: flex;
+  flex-direction: column;
 display: grid;
 grid-template-columns: 1fr 1.2fr;
 gap: 40px;
