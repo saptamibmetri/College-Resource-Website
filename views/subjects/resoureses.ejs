@@ -75,7 +75,7 @@
                 <h3>${r.tittle}</h3>
                 <p>${r.description || ""}</p>
               </div>
-              <a href="${r.filepath}" class="action-btn" download>
+              <a href="${r.filepath}" class="action-btn" download="${r.originalName || r.tittle + '.pdf'}">
                 Download
               </a>
             </div>

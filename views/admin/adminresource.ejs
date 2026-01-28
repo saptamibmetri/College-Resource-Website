@@ -34,8 +34,13 @@
             </div>
 
             <div class="resource-actions ">
-              <a href="<%= resource.filepath %>" target="_blank" class="btn view">View</a>
-
+              <a 
+  href="<%= resource.filepath %>" 
+  download="<%= resource.originalName || resource.tittle + '.pdf' %>"
+  class="btn download"
+>
+  Download
+</a>
               <a href="/admin/module/resource/<%= resource._id %>/editdoc" class="btn edit">Edit</a>
 
               <form 
