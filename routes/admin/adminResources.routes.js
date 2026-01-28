@@ -81,7 +81,7 @@ router.post(
         tittle: req.body.tittle,
         description: req.body.description,
         type: "doc",
-        filepath: downloadUrl, // ✅ FIXED
+         filepath: uploadedFile.secure_url,
         subjectid: req.body.subjectid,
         moduleid: req.body.moduleid,
       });
