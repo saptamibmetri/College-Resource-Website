@@ -21,10 +21,11 @@ body {
 
 /* ===== Grid ===== */
 .subjects-grid {
-  display: grid;
+display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
   padding: 40px;
+  justify-items: center; /* ⭐ key */
 }
 
 /* ===== Card ===== */
@@ -35,6 +36,8 @@ body {
   padding: 24px;
   text-align: center;
   transition: all 0.3s ease;
+  width: 100%;
+  max-width: 320px;
 }
 
 .subject-card:hover {
