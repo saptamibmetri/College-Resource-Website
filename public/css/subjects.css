@@ -50,6 +50,8 @@ body {
       border: 1px solid rgba(56, 189, 248, 0.15);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      max-width: 320px;
     }
 .subject-card:hover {
   transform: translateY(-6px);
@@ -99,4 +101,68 @@ body {
   .explore-btn:hover {
   background: rgba(34, 211, 238, 0.2);
   text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  .subjects-hero h1 {
+    font-size: 40px;
+  }
+
+  .subjects-grid {
+    gap: 32px;
+    padding: 24px;
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  .subjects-hero h1 {
+    font-size: 34px;
+  }
+
+  .subjects-hero p {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+
+  .subjects-grid {
+    grid-template-columns: 1fr; /* single column */
+    justify-items: center;      /* ⭐ center card */
+    gap: 28px;
+    padding: 20px;
+  }
+
+  .subject-card {
+    max-width: 360px;
+    padding: 28px;
+  }
+
+  .subject-title {
+    font-size: 22px;
+  }
+}
+
+/* Small phones (≤ 480px) */
+@media (max-width: 480px) {
+  .subjects-hero h1 {
+    font-size: 28px;
+  }
+
+  .subject-card {
+    padding: 22px;
+  }
+
+  .subject-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .explore-btn {
+    width: 100%;
+    text-align: center;
+  }
 }
