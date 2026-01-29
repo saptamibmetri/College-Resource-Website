@@ -69,16 +69,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/newuser",async (req,res)=>{
-  let user1 = new User({
-    name: "swapnil",
-    email : "swapnilmetri@gmail.com"
 
-
-  });
-  let newman=  await User.register(user1,"helloswapnil");
-  res.send(newman)
-})
 
 // ejs-mate //
 const ejsMate = require("ejs-mate");
@@ -113,8 +104,6 @@ async function main() {
 }
 
 
-// public //
-app.use(express.static(path.join(__dirname, "public")));
 
 // user.routes.js
 // user.routes.js

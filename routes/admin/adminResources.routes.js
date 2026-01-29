@@ -47,51 +47,44 @@ router.post(
   "/:id/resource/newdoc",
   upload.single("file"),
   async (req, res) => {
-    let { id } = req.params;
-
     try {
       if (!req.file) {
         return res.status(400).send("No file uploaded");
       }
 
-      const uploadToCloudinary = () => {
-        return new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            {
-              resource_type: "raw",
-              folder: "studyhub/resources",
-              public_id: req.file.originalname.replace(/\.[^/.]+$/, ""),
-            },
-            (error, result) => {
-              if (error) reject(error);
-              else resolve(result);
-            }
-          ).end(req.file.buffer);
-        });
-      };
+      // ✅ Upload to Cloudinary with correct metadata
+      const uploadedFile = await new Promise((resolve, reject) => {
+        cloudinary.uploader.upload_stream(
+          {
+           resource_type: "auto",
+         folder: "studyhub/resources",
+         use_filename: true,
+          unique_filename: false, // 👈 VERY IMPORTANT
+          },
+          (error, result) => {
+            if (error) reject(error);
+            else resolve(result);
+          }
+        ).end(req.file.buffer);
+      });
 
-      const uploadedFile = await uploadToCloudinary();
-
-      const downloadUrl = uploadedFile.secure_url.replace(
-        "/upload/",
-        "/upload/fl_attachment/"
-      );
-
+      // ✅ STORE ORIGINAL secure_url (NO fl_attachment)
       const resource = new Resource({
         tittle: req.body.tittle,
         description: req.body.description,
         type: "doc",
-         filepath: uploadedFile.secure_url,
+        filepath: uploadedFile.secure_url,
+        originalName: req.file.originalname,
         subjectid: req.body.subjectid,
         moduleid: req.body.moduleid,
       });
 
       await resource.save();
-      res.redirect(`/admin/module/${id}/resource`);
 
+      res.redirect(`/admin/module/${req.params.id}/resource`);
     } catch (err) {
       console.error("UPLOAD ERROR:", err);
-      res.status(500).send("Upload failed");
+      res.status(500).send("Upload failed morew then 10mb");
     }
   }
 );
