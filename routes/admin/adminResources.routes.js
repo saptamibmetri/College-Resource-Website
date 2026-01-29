@@ -56,10 +56,11 @@ router.post(
       const uploadedFile = await new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
           {
-           resource_type: "auto",
+           resource_type: "raw",
          folder: "studyhub/resources",
          use_filename: true,
           unique_filename: false, // 👈 VERY IMPORTANT
+          access_mode: "public"
           },
           (error, result) => {
             if (error) reject(error);
