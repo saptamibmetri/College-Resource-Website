@@ -56,7 +56,7 @@ router.post(
       const uploadedFile = await new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
           {
-        resource_type: "raw",
+        resource_type: "auto",
     folder: "studyhub/resources",
     public_id: req.file.originalname.replace(/\.[^/.]+$/, ""), // remove extension safely
     use_filename: true,
