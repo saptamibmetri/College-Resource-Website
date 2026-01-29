@@ -1,5 +1,8 @@
 
 require("dotenv").config();
+// Path //
+const path = require("path");
+
 //- EXPRESS -//
 const express = require("express")
 const app = express();
@@ -77,14 +80,15 @@ const ejsMate = require("ejs-mate");
 // // use ejs-locals for all ejs templates:
 // app.engine('ejs', engine);
 
-// Path //
-const path = require("path");
+
 
 // view engine
 app.set("view engine", "ejs");
 
 // views folder path
 app.set("views", path.join(__dirname, "views"));
+// public //
+app.use(express.static(path.join(__dirname, "public")));
 
 // MONGOOSE
 const mongoose = require("mongoose");
@@ -147,8 +151,7 @@ app.use((req, res) => {
 });
 
 
-// public //
-app.use(express.static(path.join(__dirname, "public")));
+
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // Server Start
