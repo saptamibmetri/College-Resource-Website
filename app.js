@@ -85,10 +85,12 @@ const ejsMate = require("ejs-mate");
 // view engine
 app.set("view engine", "ejs");
 
+
 // views folder path
 app.set("views", path.join(__dirname, "views"));
 // public //
 app.use(express.static(path.join(__dirname, "public")));
+
 
 // MONGOOSE
 const mongoose = require("mongoose");
@@ -102,6 +104,7 @@ main()
   .catch(err => {
     console.log(" MongoDB Connection Error:", err);
   });
+
 
 async function main() {
   await mongoose.connect(dburl);

@@ -52,54 +52,60 @@
   const linkList = document.getElementById("linkList");
   const moduleTitle = document.getElementById("moduleTitle");
 
+  function renderResources(moduleId, moduleName) {
+    docList.innerHTML = "";
+    linkList.innerHTML = "";
+    moduleTitle.innerText = moduleName;
+
+    resources.forEach(r => {
+      if (String(r.moduleid) !== moduleId) return;
+
+      if (r.type === "doc") {
+        docList.insertAdjacentHTML("beforeend", `
+          <div class="resource-card">
+            <div>
+              <h3>${r.tittle}</h3>
+              <p>${r.description || ""}</p>
+            </div>
+            <a href="${r.filepath}" class="action-btn" download="${r.originalName || r.tittle + '.pdf'}">
+              View
+            </a>
+          </div>
+        `);
+      }
+
+      if (r.type === "youtube") {
+        linkList.insertAdjacentHTML("beforeend", `
+          <div class="resource-card">
+            <div>
+              <h3>${r.tittle}</h3>
+              <p>${r.description || ""}</p>
+            </div>
+            <a href="${r.youtube}" target="_blank" class="watch">
+              Watch
+            </a>
+          </div>
+        `);
+      }
+    });
+  }
+
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
       buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
-      const moduleId = btn.dataset.module;
-      moduleTitle.innerText = btn.innerText;
-
-      docList.innerHTML = "";
-      linkList.innerHTML = "";
-
-      resources.forEach(r => {
-        // filter by module
-        if (String(r.moduleid) !== moduleId) return;
-
-        // 📄 DOC → DOWNLOAD ONLY
-        if (r.type === "doc") {
-          docList.insertAdjacentHTML("beforeend", `
-            <div class="resource-card">
-              <div>
-                <h3>${r.tittle}</h3>
-                <p>${r.description || ""}</p>
-              </div>
-              <a href="${r.filepath}" class="action-btn" download="${r.originalName || r.tittle + '.pdf'}">
-                View
-              </a>
-            </div>
-          `);
-        }
-
-        // ▶️ YOUTUBE → VIEW ONLY
-        if (r.type === "youtube") {
-          linkList.insertAdjacentHTML("beforeend", `
-            <div class="resource-card">
-              <div>
-                <h3>${r.tittle}</h3>
-                <p>${r.description || ""}</p>
-              </div>
-              <a href="${r.youtube}" target="_blank" class="watch">
-                Watch
-              </a>
-            </div>
-          `);
-        }
-      });
+      renderResources(btn.dataset.module, btn.innerText);
     });
   });
+
+  // 🔥 DEFAULT LOAD (first module)
+  if (buttons.length > 0) {
+    buttons[0].classList.add("active");
+    renderResources(buttons[0].dataset.module, buttons[0].innerText);
+  }
 </script>
+
 
 </body>
 </html>
