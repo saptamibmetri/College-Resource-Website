@@ -47,6 +47,7 @@ h1 {
   background: transparent;
   color: #67e8f9;
   cursor: pointer;
+  font-size: 15px;
 }
 
 .filter-btn.active {
