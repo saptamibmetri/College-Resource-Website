@@ -9,6 +9,7 @@ const cloudinary = require("../../cloudinary");
 
 const {isLoggedIn} = require("../../middleware/auth");
 const {isAdmin} = require("../../middleware/auth");
+const {requireProfileComplete} = require("../../middleware/auth");
 
 router.use(isLoggedIn, isAdmin);
 

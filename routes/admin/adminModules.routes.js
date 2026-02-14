@@ -5,7 +5,8 @@ const Subject = require("../../models/subjects");
 
 const {isLoggedIn} = require("../../middleware/auth");
 const {isAdmin} = require("../../middleware/auth");
-router.use(isLoggedIn, isAdmin);
+const {requireProfileComplete} = require("../../middleware/auth");
+router.use(isLoggedIn, isAdmin,requireProfileComplete);
 
 
 router.get("/:id/module/new", async (req, res) => {

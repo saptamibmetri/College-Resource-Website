@@ -14,7 +14,15 @@ const userSchema = new mongoose.Schema({
     unique: true,
     lowercase: true
   },
-
+  phone: {
+  type: String,
+  unique: true,
+  sparse: true
+},
+section: {
+  type: String,
+  enum: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+},
   role: {
     type: String,
     enum: ["admin", "user"],

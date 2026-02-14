@@ -3,7 +3,7 @@ const router = express.Router();
 const User = require("../../models/user")
 const passport = require("passport");
 
-
+const { isLoggedIn } = require("../../middleware/auth"); // ✅ ADD THIS
 router.get("/signup",(req,res)=>{
    res.render("signup.ejs")
 });
@@ -18,13 +18,13 @@ router.post("/signup", async (req, res) => {
       if(err){
         return next(err)
       }
-      res.redirect("/home");
+     res.redirect("/complete-profile");
     })
    
   } catch (err) {
     console.error(err);
     req.flash("error", err.message);
-    res.redirect("/signup");
+    res.redirect("/signup"); 
   }
 });
 
@@ -64,6 +64,46 @@ router.post("/login", (req, res, next) => {
 
   })(req, res, next);
 });
+
+
+router.get("/complete-profile", isLoggedIn, (req, res) => {
+  if (req.user.phone && req.user.section) {
+    return res.redirect("/dashboard");
+  }
+  res.render("complete-profile");
+});
+
+router.post("/complete-profile", isLoggedIn, async (req, res) => {
+  const { phone, section } = req.body;
+
+  const validSections = ["A","B","C","D","E","F","G","H","I","J"];
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    req.flash("error", "Invalid phone number");
+    return res.redirect("/complete-profile");
+  }
+
+  if (!validSections.includes(section)) {
+    req.flash("error", "Invalid section");
+    return res.redirect("/complete-profile");
+  }
+
+  try {
+    req.user.phone = phone;
+    req.user.section = section;
+    await req.user.save();
+
+    req.flash("success", "Profile completed successfully");
+    res.redirect("/dashboard");
+  } catch (err) {
+    if (err.code === 11000) {
+      req.flash("error", "Phone number already exists");
+      return res.redirect("/complete-profile");
+    }
+    throw err;
+  }
+});
+
 
 
 router.get("/logout",(req,res,next)=>{
