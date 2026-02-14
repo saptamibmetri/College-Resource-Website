@@ -62,7 +62,11 @@ background-color: rgba(0, 0, 0, 0.37);
   gap: 15px;
 }
 
-
+.nav-home-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
 .admin-btn {
   padding: 8px 16px;
   border-radius: 20px;
