@@ -25,7 +25,8 @@ h1 {
 
 .subtitle {
   padding-top: 20px;
-  color: #94a3b8;
+  color: red;
+  font-size: 20px;
 }
 
 .subtitle span {
