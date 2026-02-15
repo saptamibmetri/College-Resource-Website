@@ -8,10 +8,9 @@ router.get("/signup",(req,res)=>{
    res.render("signup.ejs")
 });
 
-router.post("/signup", async (req, res) => {
+router.post("/signup", async (req, res , next) => {
   try {
     const { name, email, password } = req.body;
-
     const newUser = new User({ name, email });
     const newuser= await User.register(newUser, password);
     req.logIn(newuser,(err)=>{
@@ -94,13 +93,12 @@ router.post("/complete-profile", isLoggedIn, async (req, res) => {
     await req.user.save();
 
     req.flash("success", "Profile completed successfully");
-    res.redirect("/dashboard");
+    return res.redirect("/home");
+
   } catch (err) {
-    if (err.code === 11000) {
-      req.flash("error", "Phone number already exists");
-      return res.redirect("/complete-profile");
-    }
-    throw err;
+    console.error(err);
+    req.flash("error", "Something went wrong");
+    return res.redirect("/complete-profile");
   }
 });
 
