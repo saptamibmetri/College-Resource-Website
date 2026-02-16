@@ -140,8 +140,12 @@ app.use('/admin/subject/',adminModule)
 
 // admin resource ROUTES
 const adminResource = require("./routes/admin/adminResources.routes");
-const user = require("./models/user");
+// const user = require("./models/user");
 app.use('/admin/module',adminResource)
+
+// dashboard 
+const dashboard = require("./routes/admin/dasboard.routes");
+app.use('/admin/dashboard',dashboard);
 
 
 // user 
