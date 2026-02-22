@@ -64,14 +64,22 @@
   const linkList = document.getElementById("linkList");
   const moduleTitle = document.getElementById("moduleTitle");
 
-  // OPEN PDF
+  // OPEN PDF (Desktop preview + Mobile normal open)
   function openPDF(path, title) {
-    document.getElementById("pdfModal").style.display = "flex";
-    document.getElementById("pdfTitle").innerText = title;
 
-    // Hide browser PDF toolbar
-    document.getElementById("pdfFrame").src =
-      path + "#toolbar=0&navpanes=0&scrollbar=0";
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      // 📱 MOBILE → Open normally in browser
+      window.open(path, "_blank");
+    } else {
+      // 💻 DESKTOP → Open inside modal preview
+      document.getElementById("pdfModal").style.display = "flex";
+      document.getElementById("pdfTitle").innerText = title;
+
+      document.getElementById("pdfFrame").src =
+        path + "#toolbar=0&navpanes=0&scrollbar=0";
+    }
   }
 
   // CLOSE PDF
