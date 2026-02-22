@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+
 const Module = require("../../models/module");
 const Subject = require("../../models/subjects");
 const Resource = require("../../models/resource");
@@ -7,9 +8,7 @@ const Resource = require("../../models/resource");
 const upload = require("../../middleware/upload");
 const cloudinary = require("../../cloudinary");
 
-const {isLoggedIn} = require("../../middleware/auth");
-const {isAdmin} = require("../../middleware/auth");
-const {requireProfileComplete} = require("../../middleware/auth");
+const { isLoggedIn, isAdmin } = require("../../middleware/auth");
 
 router.use(isLoggedIn, isAdmin);
 
@@ -17,31 +16,35 @@ router.use(isLoggedIn, isAdmin);
 
 
 
-// router.get("/resource", async (req, res) => {
-//   const resources = await Resource.find()
-//     .populate("subjectid")
-//     .populate("moduleid")
-    
+/* ===========================================
+   SHOW ALL RESOURCES OF A MODULE
+=========================================== */
 
-//   res.render("admin/adminresource.ejs", { resources });
-// });
-
-
-router.get("/:id/resource",async(req,res)=>{
-      let {id} = req.params;
-     let modules = await Module.findById(id);
-     let subject = await Subject.findById(modules.subjectId);
-     let resources = await Resource.find({moduleid:id});
-      res.render("admin/adminresource.ejs",{resources,modules,subject})
-     
-})
-
-router.get("/:id/resource/newdoc", async (req, res) => {
-  const { type } = req.query;
+router.get("/:id/resource", async (req, res) => {
   const { id } = req.params;
+
   const modules = await Module.findById(id);
   const subject = await Subject.findById(modules.subjectId);
-  res.render("admin/newresource.ejs", { modules, subject,type ,id});
+  const resources = await Resource.find({ moduleid: id });
+
+  res.render("admin/adminresource.ejs", { resources, modules, subject });
+});
+
+
+
+
+
+/* ===========================================
+   CREATE NEW DOCUMENT
+=========================================== */
+
+router.get("/:id/resource/newdoc", async (req, res) => {
+  const { id } = req.params;
+
+  const modules = await Module.findById(id);
+  const subject = await Subject.findById(modules.subjectId);
+
+  res.render("admin/newresource.ejs", { modules, subject, id });
 });
 
 router.post(
@@ -53,16 +56,11 @@ router.post(
         return res.status(400).send("No file uploaded");
       }
 
-      // ✅ Upload to Cloudinary with correct metadata
       const uploadedFile = await new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
           {
-        resource_type: "auto",
-    folder: "studyhub/resources",
-    public_id: req.file.originalname.replace(/\.[^/.]+$/, ""), // remove extension safely
-    use_filename: true,
-    unique_filename: false,
-    access_mode: "public",
+            resource_type: "auto",
+            folder: "studyhub/resources",
           },
           (error, result) => {
             if (error) reject(error);
@@ -71,13 +69,11 @@ router.post(
         ).end(req.file.buffer);
       });
 
-      // ✅ STORE ORIGINAL secure_url (NO fl_attachment)
       const resource = new Resource({
         tittle: req.body.tittle,
         description: req.body.description,
         type: "doc",
         filepath: uploadedFile.secure_url,
-        originalName: req.file.originalname,
         subjectid: req.body.subjectid,
         moduleid: req.body.moduleid,
       });
@@ -86,84 +82,113 @@ router.post(
 
       res.redirect(`/admin/module/${req.params.id}/resource`);
     } catch (err) {
-      console.error("UPLOAD ERROR:", err);
-      res.status(500).send("Upload failed morew then 10mb");
+      console.error(err);
+      res.status(500).send("Upload failed");
     }
   }
 );
 
 
+
+
+
+/* ===========================================
+   CREATE YOUTUBE LINK
+=========================================== */
+
 router.get("/:id/resource/newlink", async (req, res) => {
-  
   const { id } = req.params;
+
   const modules = await Module.findById(id);
   const subject = await Subject.findById(modules.subjectId);
-  // console.log(subject)
-  res.render("admin/adminresourcelink.ejs", { modules, subject , id});
+
+  res.render("admin/adminresourcelink.ejs", { modules, subject, id });
 });
 
 router.post("/:id/resource/newlink", async (req, res) => {
-  const { id } = req.params; // module id
-  const {
-    tittle,
-    description,
-    youtube,
-    subjectid
-  } = req.body;
+  const { id } = req.params;
+
+  const { tittle, description, youtube, subjectid } = req.body;
 
   const newResource = new Resource({
     tittle,
     description,
-    type:"youtube",
+    type: "youtube",
     youtube,
-    subjectid: subjectid,
-    moduleid: id
+    subjectid,
+    moduleid: id,
   });
+
   await newResource.save();
 
   res.redirect(`/admin/module/${id}/resource`);
 });
 
-router.delete("/resource/:id",async(req,res)=>{
-  let {id} = req.params;
-   let resource = await Resource.findByIdAndDelete(id);
-   
+
+
+
+
+/* ===========================================
+   DELETE RESOURCE
+=========================================== */
+
+router.delete("/resource/:id", async (req, res) => {
+  const { id } = req.params;
+
+  const resource = await Resource.findByIdAndDelete(id);
+
   res.redirect(`/admin/module/${resource.moduleid}/resource`);
-})
-
-
-router.get("/resource/:id/edit",async(req,res)=>{
-  let {id} = req.params;
-
-  let resource = await Resource.findById(id);
-  let modules = await Module.findById(resource.moduleid);
-  let subject = await Subject.findById(resource.subjectid);
-
-  res.render("admin/editlink.ejs",{modules,resource,subject})
-
 });
 
-router.put("/resource/:id/edit",async(req,res)=>{
-   let {id} = req.params;
-   
-   let {tittle,description,youtube}= req.body;
-   await Resource.findByIdAndUpdate(id,{
+
+
+
+
+/* ===========================================
+   EDIT YOUTUBE LINK
+=========================================== */
+
+router.get("/resource/:id/edit", async (req, res) => {
+  const { id } = req.params;
+
+  const resource = await Resource.findById(id);
+  const modules = await Module.findById(resource.moduleid);
+  const subject = await Subject.findById(resource.subjectid);
+
+  res.render("admin/editlink.ejs", { modules, resource, subject });
+});
+
+router.put("/resource/:id/edit", async (req, res) => {
+  const { id } = req.params;
+  const { tittle, description, youtube } = req.body;
+
+  await Resource.findByIdAndUpdate(id, {
     tittle,
     description,
-    youtube
-   });
-let resource = await Resource.findById(id);
-   res.redirect(`/admin/module/${resource.moduleid}/resource`);
+    youtube,
+  });
 
-})
+  const resource = await Resource.findById(id);
+
+  res.redirect(`/admin/module/${resource.moduleid}/resource`);
+});
 
 
-router.get("/resource/:id/editdoc",async(req,res)=>{
-  let {id} = req.params;
-  let resource = await Resource.findById(id);
-  let modules = await Module.findById(resource.moduleid);
-  let subject = await Subject.findById(resource.subjectid);
-  res.render("admin/editdoc",{modules,resource,subject})
+
+
+
+/* ===========================================
+   EDIT DOCUMENT
+=========================================== */
+
+router.get("/resource/:id/editdoc", async (req, res) => {
+  const { id } = req.params;
+
+  const resource = await Resource.findById(id);
+  const modules = await Module.findById(resource.moduleid);
+  const subject = await Subject.findById(resource.subjectid);
+
+  res.render("admin/editdoc.ejs", { modules, resource, subject });
 });
 
 router.put(
@@ -174,35 +199,26 @@ router.put(
       const { id } = req.params;
       const { tittle, description } = req.body;
 
-      let resource = await Resource.findById(id);
-      if (!resource) {
-        return res.status(404).send("Resource not found");
-      }
+      const resource = await Resource.findById(id);
+      if (!resource) return res.status(404).send("Resource not found");
 
-      // Update basic fields
       resource.tittle = tittle;
       resource.description = description;
 
-      //  If a NEW file is uploaded, replace old one
       if (req.file) {
-        const uploadToCloudinary = () => {
-          return new Promise((resolve, reject) => {
-            const stream = cloudinary.uploader.upload_stream(
-              {
-                resource_type: "raw",
-                folder: "studyhub/resources",
-              },
-              (error, result) => {
-                if (error) reject(error);
-                else resolve(result);
-              }
-            );
+        const uploadedFile = await new Promise((resolve, reject) => {
+          cloudinary.uploader.upload_stream(
+            {
+              resource_type: "auto",
+              folder: "studyhub/resources",
+            },
+            (error, result) => {
+              if (error) reject(error);
+              else resolve(result);
+            }
+          ).end(req.file.buffer);
+        });
 
-            stream.end(req.file.buffer);
-          });
-        };
-
-        const uploadedFile = await uploadToCloudinary();
         resource.filepath = uploadedFile.secure_url;
       }
 
@@ -210,11 +226,10 @@ router.put(
 
       res.redirect(`/admin/module/${resource.moduleid}/resource`);
     } catch (err) {
-      console.error("EDIT DOC ERROR:", err);
+      console.error(err);
       res.status(500).send("Document update failed");
     }
   }
 );
-
 
 module.exports = router;

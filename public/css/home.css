@@ -112,7 +112,7 @@ body {
 }
 
 .section-desc {
-  color: #da0000;
+  color: #22d3ee;
   font-size: 17px;
   margin-bottom: 30px;
 }
@@ -173,9 +173,8 @@ body {
   background: rgba(34, 211, 238, 0.1);
 }
 
-/* ============================= */
 /* 📱 Responsive */
-/* ============================= */
+
 
 @media (max-width: 900px) {
   
@@ -220,9 +219,9 @@ body {
   font-size: 14px;
 } */
  
-/* ============================= */
-/* 🚀 Upcoming Features */
-/* ============================= */
+
+/*  Upcoming Features */
+
 
 .features-section {
   margin: 80px auto;
