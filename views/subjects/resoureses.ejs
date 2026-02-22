@@ -8,6 +8,7 @@
 <body>
 
 <%- include("../includes/navbar") %>
+
 <div class="container">
 <header class="page-header">
   <h1><%= subject.icon %></h1>
@@ -43,7 +44,18 @@
 
 </div>
 </div>
+
 <%- include("../includes/footer") %>
+
+<!-- PDF MODAL -->
+<div id="pdfModal" class="pdf-modal">
+  <div class="pdf-content">
+    <span class="close-btn" onclick="closePDF()">✖</span>
+    <h3 id="pdfTitle"></h3>
+    <iframe id="pdfFrame"></iframe>
+  </div>
+</div>
+
 <script>
   const resources = JSON.parse('<%- resources %>');
 
@@ -51,6 +63,22 @@
   const docList = document.getElementById("docList");
   const linkList = document.getElementById("linkList");
   const moduleTitle = document.getElementById("moduleTitle");
+
+  // OPEN PDF
+  function openPDF(path, title) {
+    document.getElementById("pdfModal").style.display = "flex";
+    document.getElementById("pdfTitle").innerText = title;
+
+    // Hide browser PDF toolbar
+    document.getElementById("pdfFrame").src =
+      path + "#toolbar=0&navpanes=0&scrollbar=0";
+  }
+
+  // CLOSE PDF
+  function closePDF() {
+    document.getElementById("pdfModal").style.display = "none";
+    document.getElementById("pdfFrame").src = "";
+  }
 
   function renderResources(moduleId, moduleName) {
     docList.innerHTML = "";
@@ -60,6 +88,7 @@
     resources.forEach(r => {
       if (String(r.moduleid) !== moduleId) return;
 
+      // DOCUMENTS
       if (r.type === "doc") {
         docList.insertAdjacentHTML("beforeend", `
           <div class="resource-card">
@@ -67,13 +96,15 @@
               <h3>${r.tittle}</h3>
               <p>${r.description || ""}</p>
             </div>
-            <a href="${r.filepath}" class="action-btn" download="${r.originalName || r.tittle + '.pdf'}">
+            <button class="action-btn"
+              onclick="openPDF('${r.filepath}', '${r.tittle}')">
               View
-            </a>
+            </button>
           </div>
         `);
       }
 
+      // YOUTUBE
       if (r.type === "youtube") {
         linkList.insertAdjacentHTML("beforeend", `
           <div class="resource-card">
@@ -94,18 +125,16 @@
     btn.addEventListener("click", () => {
       buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-
       renderResources(btn.dataset.module, btn.innerText);
     });
   });
 
-  // 🔥 DEFAULT LOAD (first module)
+  // Default first module load
   if (buttons.length > 0) {
     buttons[0].classList.add("active");
     renderResources(buttons[0].dataset.module, buttons[0].innerText);
   }
 </script>
-
 
 </body>
 </html>
