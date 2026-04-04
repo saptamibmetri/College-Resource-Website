@@ -156,9 +156,9 @@ app.use('/admin/dashboard',dashboard);
 const userroute  = require("./routes/admin/user.routes");
 app.use("/",userroute);
 
-app.use((req, res) => {
-  res.redirect("/home");
-});
+// app.use((req, res) => {
+//   res.redirect("/home");
+// });
 
 // 👇 IMPORT ROUTE
 const subjectRoutes = require("./routes/api.routes");
