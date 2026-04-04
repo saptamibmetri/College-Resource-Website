@@ -1,5 +1,5 @@
-
 require("dotenv").config();
+
 // Path //
 const path = require("path");
 
@@ -8,7 +8,9 @@ const express = require("express")
 const app = express();
 const port = 8080;
 app.use(express.urlencoded({ extended: true }));
+
 // Methodoverride //
+
 const methodOverride = require("method-override");
 app.use(methodOverride("_method"));
 const User = require("./models/user");
@@ -23,13 +25,14 @@ const flash = require("connect-flash");
 const  dburl = process.env.ATLAS_URL
 
 const store = MongoStore.create({
-  mongoUrl:  process.env.ATLAS_URL,                 // MUST match mongoose URI
+  mongoUrl:  process.env.ATLAS_URL,                 // MUST match mongoose URL
   crypto: {
     secret: process.env.SESSION_SECRET, // optional encryption
   },
   collectionName: "sessions",
   touchAfter: 24 * 3600 // seconds
 });
+
 
 store.on("error", (e) => {
     console.log("SESSION STORE ERROR", e);
@@ -113,7 +116,6 @@ async function main() {
 
 
 // user.routes.js
-// user.routes.js
 app.get("/", (req, res) => {
   res.redirect("/home");
 });
@@ -134,12 +136,14 @@ app.use('/subject',Resourceroute)
  // admin subject ROUTES
 const adminSubjects = require("./routes/admin/adminSubjects.routes");
 app.use('/admin/subject',adminSubjects)
+
 // admin module ROUTES
 const adminModule = require("./routes/admin/adminModules.routes");
 app.use('/admin/subject/',adminModule)
 
 // admin resource ROUTES
 const adminResource = require("./routes/admin/adminResources.routes");
+
 // const user = require("./models/user");
 app.use('/admin/module',adminResource)
 
@@ -149,7 +153,6 @@ app.use('/admin/dashboard',dashboard);
 
 
 // user 
-
 const userroute  = require("./routes/admin/user.routes");
 app.use("/",userroute);
 
@@ -157,11 +160,17 @@ app.use((req, res) => {
   res.redirect("/home");
 });
 
+// 👇 IMPORT ROUTE
+const subjectRoutes = require("./routes/api.routes");
+
+// 👇 USE ROUTE
+app.use("/api/subject", subjectRoutes);
 
 
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // Server Start
+
 app.listen(port, () => {
   console.log(`Server running at ${port}`);
 });

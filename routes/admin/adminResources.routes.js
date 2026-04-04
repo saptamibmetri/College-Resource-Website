@@ -12,10 +12,6 @@ const { isLoggedIn, isAdmin } = require("../../middleware/auth");
 
 router.use(isLoggedIn, isAdmin);
 
-
-
-
-
 /* ===========================================
    SHOW ALL RESOURCES OF A MODULE
 =========================================== */
@@ -29,10 +25,6 @@ router.get("/:id/resource", async (req, res) => {
 
   res.render("admin/adminresource.ejs", { resources, modules, subject });
 });
-
-
-
-
 
 /* ===========================================
    CREATE NEW DOCUMENT
@@ -61,6 +53,7 @@ router.post(
           {
             resource_type: "auto",
             folder: "studyhub/resources",
+            
           },
           (error, result) => {
             if (error) reject(error);
