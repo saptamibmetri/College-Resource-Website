@@ -15,6 +15,38 @@
     <a href="/admin/subject/new" class="btn btn-primary">+ Add Subject</a>
   </div>
 
+  
+<form method="GET" action="/admin/subject" class="filter-form">
+
+  <div class="filter-group">
+    <label>Branch</label>
+    <select name="branch">
+      <option value="">All Branches</option>
+      <option value="CSE">CSE</option>
+      <option value="SEMICONDUCTOR">SEMICONDUCTOR</option>
+      <option value="MECH">MECH</option>
+      <option value="CIVIL">CIVIL</option>
+      <option value="BBA">BBA</option>
+      <option value="BCA">BCA</option>
+      <option value="BIOENGINEERING">BIOENGINEERING</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Year</label>
+    <select name="year">
+      <option value="">All Years</option>
+      <option value="1">1st Year</option>
+      <option value="2">2nd Year</option>
+      <option value="3">3rd Year</option>
+      <option value="4">4th Year</option>
+    </select>
+  </div>
+
+  <button type="submit" class="filter-btn">Apply Filter</button>
+
+</form>
+
   <div class="subjects-grid">
     <% for (let subject of subjects) { %>
       <div class="subject-card">

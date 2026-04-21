@@ -18,6 +18,7 @@
 
 <div class="admin-container">
 
+  
   <!-- LEFT : ADD SUBJECT -->
   <div class="card">
     <h2>➕ Add New Subject</h2>
@@ -25,23 +26,75 @@
 
     <form action="/admin/subject" method="POST" class="form">
 
-      <label>Subject Name</label>
-      <input type="text" name="name" placeholder="e.g. Computer Science" required>
+  <label>Subject Name</label>
+  <input type="text" name="name" placeholder="e.g. Computer Science" required>
 
-      <label>Icon (Emoji)</label>
-      <input type="text" name="icon" placeholder="e.g. 💻">
+  <!-- 🔥 NEW: Branch Dropdown -->
+  <label>Branch</label>
+  <select name="branch" required>
+    <option value="">Select Branch</option>
+    <option value="CSE">CSE</option>
+    <option value="SEMICONDUCTOR">SEMICONDUCTOR</option>
+    <option value="MECH">MECH</option>
+    <option value="CIVIL">CIVIL</option>
+    <option value="BBA">BBA</option>
+    <option value="BCA">BCA</option>
+    <option value="BIOENGINEERING">BIOENGINEERING</option>
+  </select>
 
-      <label>Description</label>
-      <textarea name="description" placeholder="Brief description of the subject..."></textarea>
+  <!-- 🔥 NEW: Year Dropdown -->
+  <label>Year</label>
+  <select name="year" required>
+    <option value="">Select Year</option>
+    <option value="1">1st Year</option>
+    <option value="2">2nd Year</option>
+    <option value="3">3rd Year</option>
+    <option value="4">4th Year</option>
+  </select>
 
-      <button class="btn-primary">Create Subject</button>
-    </form>
+  <label>Icon (Emoji)</label>
+  <input type="text" name="icon" placeholder="e.g. 💻">
+
+  <label>Description</label>
+  <textarea name="description" placeholder="Brief description of the subject..." required></textarea>
+
+  <button class="btn-primary">Create Subject</button>
+</form>
+
   </div>
 
   <!-- RIGHT : EXISTING SUBJECTS -->
   <div class="card">
     <h2>📚 Existing Subjects</h2>
     <p class="muted">Manage your current subjects.</p>
+    <form method="GET" action="/admin/subject/new" class="filter-form">
+
+  <select name="branch">
+    <option value="">All Branches</option>
+
+    <option value="CSE" <%= branch === "CSE" ? "selected" : "" %>>CSE</option>
+    <option value="SEMICONDUCTOR" <%= branch === "SEMICONDUCTOR" ? "selected" : "" %>>SEMICONDUCTOR</option>
+    <option value="MECH" <%= branch === "MECH" ? "selected" : "" %>>MECH</option>
+    <option value="CIVIL" <%= branch === "CIVIL" ? "selected" : "" %>>CIVIL</option>
+    <option value="BBA" <%= branch === "BBA" ? "selected" : "" %>>BBA</option>
+    <option value="BCA" <%= branch === "BCA" ? "selected" : "" %>>BCA</option>
+    <option value="BIOENGINEERING" <%= branch === "BIOENGINEERING" ? "selected" : "" %>>BIOENGINEERING</option>
+  </select>
+
+  <select name="year">
+    <option value="">All Years</option>
+
+    <option value="1" <%= year == 1 ? "selected" : "" %>>1st Year</option>
+    <option value="2" <%= year == 2 ? "selected" : "" %>>2nd Year</option>
+    <option value="3" <%= year == 3 ? "selected" : "" %>>3rd Year</option>
+    <option value="4" <%= year == 4 ? "selected" : "" %>>4th Year</option>
+  </select>
+
+  <button class="filter-btn">Filter</button>
+
+  <a href="/admin/subject/new" class="filter-reset">Reset</a>
+
+</form>
 
     <div class="subject-list">
       <% for (let subject of subjects) { %>

@@ -73,23 +73,43 @@ router.get("/complete-profile", isLoggedIn, (req, res) => {
 });
 
 router.post("/complete-profile", isLoggedIn, async (req, res) => {
-  const { phone, section } = req.body;
+  const { phone, section, branch, year } = req.body;
 
   const validSections = ["A","B","C","D","E","F","G","H","I","J"];
+  const validBranches = ["CSE", "SEMICONDUCTOR", "MECH", "CIVIL", "BBA", "BCA", "BIOENGINEERING"]; // customize
+  const validYears = ["1","2","3","4"]; // or ["FY","SY","TY","Final"]
 
+  // ✅ Phone validation
   if (!/^[0-9]{10}$/.test(phone)) {
     req.flash("error", "Invalid phone number");
     return res.redirect("/complete-profile");
   }
 
+  // ✅ Section validation
   if (!validSections.includes(section)) {
     req.flash("error", "Invalid section");
     return res.redirect("/complete-profile");
   }
 
+  // ✅ Branch validation
+  if (!validBranches.includes(branch)) {
+    req.flash("error", "Invalid branch");
+    return res.redirect("/complete-profile");
+  }
+
+  // ✅ Year validation
+  if (!validYears.includes(year)) {
+    req.flash("error", "Invalid year");
+    return res.redirect("/complete-profile");
+  }
+
   try {
+    // ✅ Save all fields
     req.user.phone = phone;
     req.user.section = section;
+    req.user.branch = branch;
+    req.user.year = year;
+
     await req.user.save();
 
     req.flash("success", "Profile completed successfully");
@@ -101,7 +121,6 @@ router.post("/complete-profile", isLoggedIn, async (req, res) => {
     return res.redirect("/complete-profile");
   }
 });
-
 
 
 router.get("/logout",(req,res,next)=>{
