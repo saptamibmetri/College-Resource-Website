@@ -2,10 +2,10 @@ const express = require("express");
 const router = express.Router();
 const Subject = require("../models/subjects");
 
-
+const { isLoggedIn, requireProfileComplete } = require("../middleware/auth");
 // GET all posts
 
-router.get("/", async (req, res) => {
+router.get("/",  isLoggedIn, requireProfileComplete ,  async  (req, res) => {
   try {
     const user = req.user;
 
