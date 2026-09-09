@@ -1,0 +1,1 @@
+# Modern college resources platform that helps students browse, search, and access study materials like PDFs, PPTs, and videos by subject and topic

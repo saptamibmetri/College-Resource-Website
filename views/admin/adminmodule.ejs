@@ -1,0 +1,84 @@
+<% /* Admin Module Management Page */ %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Modules</title>
+  <link rel="stylesheet" href="/css/adminmodule.css" />
+</head>
+
+<body>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <h1>Manage Modules</h1>
+    <p>
+      Subject: <span class="subject-name"><%= subject.name %></span>
+    </p>
+  </header>
+
+  <div class="page">
+
+    <!-- ADD MODULE -->
+    <section class="card">
+      <h2>Add New Module</h2>
+      <p class="card-desc">Create a new module under this subject.</p>
+
+      <form action="/admin/subject/<%= subject._id %>/module/new" method="POST">
+        <label>Subject</label>
+        <input type="text" value="<%= subject.name %>" disabled />
+
+        <label>Module Name</label>
+        <input
+          type="text"
+          name="modulename"
+          placeholder="e.g. Arrays & Linked Lists"
+          required
+        />
+
+        <button type="submit">Add Module</button>
+      </form>
+    </section>
+
+    <!-- MODULE LIST -->
+    <section class="card">
+      <h2>Modules</h2>
+      <p class="card-desc">Manage modules under this subject.</p>
+
+      <% if (modules.length === 0) { %>
+        <p class="empty">No modules added yet.</p>
+      <% } %>
+
+      <% for (let module of modules) { %>
+        <div class="module-item">
+          <div class="module-info">
+            <h4><%= module.modulename %></h4>
+            <span class="badge"><%= subject.name %></span>
+          </div>
+
+          <div class="actions">
+            <!-- Add Resource as BUTTON -->
+            <a class="btn view" href="/admin/module/<%= module._id %>/resource" title="Add Resource">Add Resource</a>
+
+            <!-- Edit -->
+            <a href="/admin/subject/module/<%= module._id %>/edit" class="btn edit" title="Edit Module">Edit</a>
+            <!-- Delete -->
+             
+            <form
+                action="/admin/subject/module/<%= module._id %>?_method=DELETE"
+                method="POST"
+                
+              >
+            <button type="submit" title="Delete Module" class="btn delete">Delete</button>
+           </form>
+
+          </div>
+        </div>
+      <% } %>
+    
+    </section>
+
+  </div>
+
+</body>
+</html>

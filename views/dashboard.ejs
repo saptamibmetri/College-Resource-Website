@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <%- include("./includes/header") %>
+</head>
+<body>
+  
+    
+  
+  <div class="dashboard-wrapper">
+    
+    
+    <!-- Heading -->
+    <h1 class="dashboard-title">Admin Dashboard</h1>
+    <p class="dashboard-subtitle">Manage subjects, courses and users</p>
+
+    <!-- Cards -->
+    <div class="card-container">
+
+      <!-- Subjects -->
+      <a href="/admin/subject" class="card-link">
+        <div class="card">
+          <h2>📚 College Subjects</h2>
+          <p class="card-desc">View all available subjects</p>
+        </div>
+      </a>
+
+      <!-- Add Course -->
+      <a href="/admin/course" class="card-link">
+        <div class="card">
+          <h2>➕ Add Course</h2>
+          <p class="card-desc">Add new YouTube playlist course</p>
+        </div>
+      </a>
+
+      <!-- View Users -->
+      <a href="/admin/user" class="card-link">
+        <div class="card">
+          <h2>👥 View Users</h2>
+          <p class="card-desc">See all registered students</p>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+  
+
+</body>
+</html>

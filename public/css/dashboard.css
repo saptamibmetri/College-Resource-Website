@@ -1,0 +1,126 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+}
+
+/* =========================
+   WRAPPER
+========================= */
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* =========================
+   HEADING
+========================= */
+.dashboard-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dashboard-subtitle {
+  font-size: 15px;
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+
+/* =========================
+   CARD CONTAINER (VERTICAL)
+========================= */
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+}
+
+/* =========================
+   CARD LINK
+========================= */
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  width: 100%;
+  max-width: 450px;
+  background: #111827;
+  border-radius: 18px;
+  padding: 35px 30px;
+  text-align: left;
+  transition: all 0.3s ease;
+  border: 1px solid #1f2937;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Accent Line */
+
+
+/* Hover Effect */
+.card:hover {
+  transform: translateY(-6px);
+  
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================
+   CARD TEXT
+========================= */
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+
+  body {
+    padding: 40px 15px;
+  }
+
+  .dashboard-title {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 28px 20px;
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/editsub.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Subject | StudyHub</title>
+  
+</head>
+<body>
+
+<div class="admin-container">
+
+  <div class="card">
+    <h2>✏️ Edit Subject</h2>
+    <p class="muted">Update subject details.</p>
+
+    <form 
+  action="/admin/subject/<%= subject._id %>?_method=PUT" 
+  method="POST" 
+  class="form"
+>
+
+  <label>Subject Name</label>
+  <input 
+    type="text" 
+    name="name" 
+    value="<%= subject.name %>" 
+    required
+  >
+
+  <!-- 🔥 Branch Dropdown -->
+  <label>Branch</label>
+  <select name="branch" required>
+    <option value="">Select Branch</option>
+
+    <option value="CSE" <%= subject.branch === "CSE" ? "selected" : "" %>>CSE</option>
+    <option value="SEMICONDUCTOR" <%= subject.branch === "SEMICONDUCTOR" ? "selected" : "" %>>SEMICONDUCTOR</option>
+    <option value="MECH" <%= subject.branch === "MECH" ? "selected" : "" %>>MECH</option>
+    <option value="CIVIL" <%= subject.branch === "CIVIL" ? "selected" : "" %>>CIVIL</option>
+    <option value="BBA" <%= subject.branch === "BBA" ? "selected" : "" %>>BBA</option>
+    <option value="BCA" <%= subject.branch === "BCA" ? "selected" : "" %>>BCA</option>
+    <option value="BIOENGINEERING" <%= subject.branch === "BIOENGINEERING" ? "selected" : "" %>>BIOENGINEERING</option>
+
+  </select>
+
+  <!-- 🔥 Year Dropdown -->
+  <label>Year</label>
+  <select name="year" required>
+    <option value="">Select Year</option>
+
+    <option value="1" <%= subject.year == 1 ? "selected" : "" %>>1st Year</option>
+    <option value="2" <%= subject.year == 2 ? "selected" : "" %>>2nd Year</option>
+    <option value="3" <%= subject.year == 3 ? "selected" : "" %>>3rd Year</option>
+    <option value="4" <%= subject.year == 4 ? "selected" : "" %>>4th Year</option>
+
+  </select>
+
+  <label>Icon (Emoji)</label>
+  <input 
+    type="text" 
+    name="icon" 
+    value="<%= subject.icon %>"
+  >
+
+  <label>Description</label>
+  <textarea name="description" required><%= subject.description %></textarea>
+
+  <button class="btn-primary">Update Subject</button>
+
+</form>
+  </div>
+
+</div>
+
+</body>
+</html>
+
+</body>
+</html>

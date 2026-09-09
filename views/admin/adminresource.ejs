@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Resources</title>
+  <link rel="stylesheet" href="/css/adminresource.css" />
+</head>
+<body>
+
+<div class="admin-page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <h1 class="subject-title"><%= subject.name %></h1>
+    <p class="module-title">Module: <%= modules.modulename %></p>
+  </div>
+
+  <!-- ===== TWO COLUMNS ===== -->
+  <div class="resource-grid">
+
+    <!-- ===== DOCUMENTS COLUMN ===== -->
+    <div class="resource-column ">
+      <h2 class="column-title">📄 Documents</h2>
+
+      <% for (const resource of resources) { %>
+        <% if (resource.type === "doc") { %>
+
+          <div class="resource-item">
+            <div class="resource-info">
+              <span class="resource-type doc">DOC</span>
+              <h3><%= resource.tittle %></h3>
+              <p class="description"><%= resource.description %></p>
+            </div>
+
+            <div class="resource-actions ">
+              <a 
+  href="<%= resource.filepath %>" 
+  download="<%= resource.originalName || resource.tittle + '.pdf' %>"
+  class="btn view"
+>
+  Download
+</a>
+              <a href="/admin/module/resource/<%= resource._id %>/editdoc" class="btn edit">Edit</a>
+
+              <form 
+                action="/admin/module/resource/<%= resource._id %>?_method=DELETE"
+                method="POST"
+              >
+                <button class="btn delete">Delete</button>
+              </form>
+            </div>
+
+          </div>
+
+        <% } %>
+      <% } %>
+    </div>
+
+    <!-- ===== YOUTUBE COLUMN ===== -->
+    <div class="resource-column">
+      <h2 class="column-title">▶️ YouTube</h2>
+
+      <% for (const resource of resources) { %>
+        <% if (resource.type === "youtube") { %>
+
+          <div class="resource-item">
+
+            <div class="resource-info">
+              <span class="resource-type youtube">YOUTUBE</span>
+              <h3><%= resource.tittle %></h3>
+              <p class="description"><%= resource.description %></p>
+            </div>
+
+            <div class="resource-actions">
+              <a href="<%= resource.youtube %>" target="_blank" class="btn view">View</a>
+
+              <a href="/admin/module/resource/<%= resource._id %>/edit" class="btn edit">Edit</a>
+
+              <form
+                action="/admin/module/resource/<%= resource._id %>?_method=DELETE"
+                method="POST"
+                class="inline-form"
+              >
+                <button class="btn delete">Delete</button>
+              </form>
+            </div>
+
+          </div>
+
+        <% } %>
+      <% } %>
+    </div>
+
+  </div>
+
+  <!-- ===== ADD BUTTONS ===== -->
+  <div class="add-actions">
+    <a
+      href="/admin/module/<%= modules._id %>/resource/newdoc"
+      class="add-btn doc"
+    >
+      ➕ Add Document
+    </a>
+
+    <a
+      href="/admin/module/<%= modules._id %>/resource/newlink"
+      class="add-btn youtube"
+    >
+      ➕ Add Link
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

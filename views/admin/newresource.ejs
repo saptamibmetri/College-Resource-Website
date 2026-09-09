@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/newresourcedoc.css">
+  <title>Add Document</title>
+  
+</head>
+<body>
+
+<div class="admin-page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <h1 class="subject-title">Add Document</h1>
+    <p class="module-title">
+      <%= subject.name %> / <%= modules.modulename %>
+    </p>
+  </div>
+
+  <!-- ===== FORM ===== -->
+  <form
+    action="/admin/module/<%= id %>/resource/newdoc"
+    method="POST"
+    enctype="multipart/form-data"
+    class="resource-column"
+  >
+
+    <!-- TITLE -->
+    <label>Title</label>
+    <input
+      type="text"
+      name="tittle"
+      required
+      placeholder="Enter document title"
+    />
+
+    <!-- DESCRIPTION -->
+    <label>Description</label>
+    <textarea
+      name="description"
+      required
+      placeholder="Enter document description"
+    ></textarea>
+
+    <!-- TYPE (DISABLED) -->
+    <label>Type</label>
+    <input type="text" value="DOC" disabled />
+    <input type="hidden" name="type" value="doc" />
+
+    <!-- FILE UPLOAD -->
+    <label>Upload Document</label>
+    <input
+      type="file"
+      name="file"
+      accept=".pdf,.doc,.docx,.ppt,.pptx"
+      required
+    />
+
+    <!-- HIDDEN IDS -->
+    <input type="hidden" name="subjectid" value="<%= subject._id %>" />
+    <input type="hidden" name="moduleid" value="<%= modules._id %>" />
+
+    <button type="submit" class="add-btn doc">
+      ➕ Upload Document
+    </button>
+
+  </form>
+
+</div>
+
+</body>
+</html>
