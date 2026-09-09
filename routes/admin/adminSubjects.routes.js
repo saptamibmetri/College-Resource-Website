@@ -5,8 +5,8 @@ const Subject = require("../../models/subjects");
 const {isLoggedIn} = require("../../middleware/auth");
 const {isAdmin} = require("../../middleware/auth");
 const {requireProfileComplete} = require("../../middleware/auth");
+router.use(isLoggedIn, isAdmin );
 
-router.use(isLoggedIn, isAdmin , requireProfileComplete);
 
 router.get("/", async (req, res) => {
   const { branch, year } = req.query;

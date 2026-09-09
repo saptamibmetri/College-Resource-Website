@@ -1,39 +1,39 @@
 const mongoose = require("mongoose");
-const passportLocalMongoose = require("passport-local-mongoose").default || require("passport-local-mongoose");
 
 const userSchema = new mongoose.Schema({
+
   name: {
     type: String,
-    trim: true
-  },
-
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true
+    trim: true,
+    default: ""
   },
 
   phone: {
     type: String,
+    required: true,
+    unique: true,
+    trim: true
   },
 
-  // 🎯 NEW: Academic Info
   branch: {
-    type: String, 
-    enum: ["CSE", "SEMICONDUCTOR", "MECH", "CIVIL", "BBA" , "BCA" , "BIOENGINEERING"],
-    // required: true
+    type: String,
+    enum: ["CSE"],
+    default: "CSE"
   },
 
   year: {
     type: Number,
-    enum: [1, 2, 3, 4],
-    // required: true
+    enum: [1, 2]
+  },
+
+  semester: {
+    type: Number,
+    enum: [1, 2, 3, 4]
   },
 
   section: {
     type: String,
-    enum: ["A","B","C","D","E","F","G","H","I","J"],
+    enum: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"]
   },
 
   role: {
@@ -46,14 +46,7 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
-});
 
-// ✅ MUST be a FUNCTION
-userSchema.plugin(passportLocalMongoose, {
-  usernameField: "email"
 });
 
 module.exports = mongoose.model("User", userSchema);
-
-
-
