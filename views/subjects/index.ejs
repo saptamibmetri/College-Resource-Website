@@ -1,53 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subjects</title>
-    <link rel="stylesheet" href="/css/subjects.css">
-
-    <%- include("../includes/header") %>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Subjects — NoteX</title>
+<meta name="description" content="Browse every NoteX subject — notes, PPTs, PYQs, important questions and curated resources for Discrete Mathematics, COA, Digital Logic, OOP with C++ and more." />
+<link rel="icon" href="favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="/css/subjects.css" />
+<script>
+  // Set theme before paint to avoid a light/dark flash.
+  (function () {
+    try {
+      var stored = localStorage.getItem("notex-theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = stored ? stored === "dark" : prefersDark;
+      if (dark) document.documentElement.classList.add("dark");
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
-  <%- include("../includes/navbar") %>
 
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="subjects.html" class="brand">
+        <span class="brand-name">NOTE<span class="text-gradient">X</span></span>
+        <span class="brand-tag">Study. Skill. Grow.</span>
+      </a>
 
-  <!-- HEADER -->
-  <section class="subjects-hero">
-    <h1>All <span>Subjects</span></h1>
-    <p>
-      Browse through our comprehensive collection of subjects and find the
-      resources you need.
-    </p>
+      <nav class="main-nav">
+        <a href="subjects.html" class="active">Subjects</a>
+      </nav>
 
-    
-  </section>
-
-
-<div class="subjects-grid">
-  <% for (let subject of subjects) { %>
-    <div 
-      class="subject-card" 
-      onclick="window.location.href='/subject/<%= subject._id %>'"
-    >
-      <div class="subject-icon"><%= subject.icon %></div>
-
-      <div class="subject-title"><%= subject.name %></div>
-
-      <div class="subject-desc">
-        <%= subject.description %>
-      </div>
-
-      <div class="subject-footer">
-        <div class="subject-stats">
-          📚 Topics • 📄 Resources
-        </div>
-        <span class="explore-btn">Explore →</span>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm">Get Started</button>
       </div>
     </div>
-  <% } %>
-</div>
- <%- include("../includes/footer") %>
+  </header>
+
+  <main>
+    <!-- ============================== HERO ============================== -->
+    <section class="subjects-hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="animate-rise">
+          <span class="eyebrow eyebrow-primary">📚 6 subjects · updated weekly</span>
+        </div>
+        <h1 class="hero-title animate-rise">
+          All <span class="text-gradient">Subjects</span>
+        </h1>
+        <p class="hero-sub animate-rise">
+          Browse through our comprehensive collection of subjects and find the notes, PYQs and
+          resources you need — all in one place.
+        </p>
+
+        <!-- <form class="search-bar animate-rise" role="search" onsubmit="return false;">
+          <svg viewBox="0 0 20 20" class="search-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="m14 14 4 4"></path>
+          </svg>
+          <input type="search" placeholder="Search subjects, topics or resources…" aria-label="Search subjects" />
+        </form> -->
+
+        <!-- <div class="filter-row">
+          <button type="button" class="filter-chip filter-chip-active">All</button>
+          <button type="button" class="filter-chip">Core</button>
+          <button type="button" class="filter-chip">Coding</button>
+          <button type="button" class="filter-chip">Exam</button>
+        </div>
+      </div> -->
+    </section>
+
+    <!-- ============================== SUBJECTS GRID ============================== -->
+    <section class="section subjects-section">
+      <div class="container">
+        <div class="subjects-grid">
+            <% for (let subject of subjects) { %>
+
+          <article class="surface-card subject-card">
+            <div class="subject-card-top">
+              <div class="subject-icon"><%= subject.icon %></div>
+              <!-- <span class="eyebrow eyebrow-study">Core</span> -->
+            </div>
+            <h2 class="subject-title"><%= subject.name %></h2>
+            <p class="subject-desc">  <%= subject.description %></p>
+            <div class="subject-card-bottom">
+              <div class="subject-stats">
+                <span>📘 12 Topics</span>
+                <!-- <span aria-hidden="true">•</span> -->
+                <!-- <span>📄 38 Resources</span> -->
+              </div>
+              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
+            </div>
+          </article>
+           <% } %>
+        </div>
+
+        <!-- <div class="surface-card request-card">
+          <div>
+            <h3>Can't find your subject?</h3>
+            <p>Request a subject and our community will help build the resources.</p>
+          </div>
+          <button type="button" class="btn btn-primary">Request a Subject</button>
+        </div> -->
+      </div>
+       
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-name footer-brand">
+        NOTE<span class="text-gradient">X</span>
+        <span class="footer-brand-tag">Study. Skill. Grow.</span>
+      </div>
+      <p class="footer-copy">© 2026 NoteX. Built for your college community.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById("theme-toggle");
+
+      function isDark() {
+        return root.classList.contains("dark");
+      }
+
+      function applyLabel() {
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute(
+          "aria-label",
+          isDark() ? "Switch to light mode" : "Switch to dark mode"
+        );
+        toggleBtn.classList.toggle("is-dark", isDark());
+      }
+
+      function setDark(dark) {
+        root.classList.toggle("dark", dark);
+        try {
+          localStorage.setItem("notex-theme", dark ? "dark" : "light");
+        } catch (e) {}
+        applyLabel();
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          setDark(!isDark());
+        });
+      }
+
+      applyLabel();
+    })();
+  </script>
 </body>
 </html>
-
