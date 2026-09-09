@@ -93,8 +93,8 @@
         <div class="subjects-grid">
             <% for (let subject of subjects) { %>
 
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
+          <article class="surface-card subject-card" onclick="window.location.href='/subject/<%= subject._id %>'">
+            <div class="subject-card-top" >
               <div class="subject-icon"><%= subject.icon %></div>
               <!-- <span class="eyebrow eyebrow-study">Core</span> -->
             </div>
