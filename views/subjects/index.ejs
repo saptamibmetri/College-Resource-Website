@@ -12,7 +12,7 @@
   href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap"
   rel="stylesheet"
 />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="/css/subjects.css" />
 <script>
   // Set theme before paint to avoid a light/dark flash.
   (function () {
@@ -109,92 +109,7 @@
               <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
             </div>
           </article>
-
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
-              <div class="subject-icon"><%= subject.icon %></div>
-              <!-- <span class="eyebrow eyebrow-prepare">Core</span> -->
-            </div>
-            <h2 class="subject-title"><%= subject.name %></h2>
-            <p class="subject-desc"> <%= subject.description %></p>
-            <div class="subject-card-bottom">
-              <div class="subject-stats">
-                <span>📘 10 Topics</span>
-                <!-- <span aria-hidden="true">•</span> -->
-                <!-- <span>📄 42 Resources</span> -->
-              </div>
-              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
-              <div class="subject-icon"><%= subject.icon %></div>
-              <!-- <span class="eyebrow eyebrow-grow">Core</span> -->
-            </div>
-            <h2 class="subject-title"><%= subject.name %></h2>
-            <p class="subject-desc"><%= subject.description %></p>
-            <div class="subject-card-bottom">
-              <div class="subject-stats">
-                <span>📘 9 Topics</span>
-                <!-- <span aria-hidden="true">•</span>
-                <span>📄 31 Resources</span> -->
-              </div>
-              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
-              <div class="subject-icon"><%= subject.icon %></div>
-              <!-- <span class="eyebrow eyebrow-prepare">Coding</span> -->
-            </div>
-            <h2 class="subject-title"><%= subject.name %></h2>
-            <p class="subject-desc"><%= subject.description %></p>
-            <div class="subject-card-bottom">
-              <div class="subject-stats">
-                <span>📘 14 Topics</span>
-                <!-- <span aria-hidden="true">•</span> -->
-                <!-- <span>📄 56 Resources</span> -->
-              </div>
-              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
-              <div class="subject-icon"><%= subject.icon %></div>
-              <!-- <span class="eyebrow eyebrow-study">Exam</span> -->
-            </div>
-            <h2 class="subject-title"><%= subject.name %></h2>
-            <p class="subject-desc"><%= subject.description %></p>
-            <div class="subject-card-bottom">
-              <div class="subject-stats">
-                <span>📘 8 Topics</span>
-                <!-- <span aria-hidden="true">•</span>
-                <span>📄 64 Resources</span> -->
-              </div>
-              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="surface-card subject-card">
-            <div class="subject-card-top">
-              <div class="subject-icon"><%= subject.icon %></div>
-              <!-- <span class="eyebrow eyebrow-grow">Coding</span> -->
-            </div>
-            <h2 class="subject-title"><%= subject.name %></h2>
-            <p class="subject-desc"><%= subject.description %></p>
-            <div class="subject-card-bottom">
-              <div class="subject-stats">
-                <span>📘 16 Topics</span>
-                <!-- <span aria-hidden="true">•</span>
-                <span>📄 72 Resources</span> -->
-              </div>
-              <button type="button" class="btn btn-outline btn-sm">Explore <span class="arrow">→</span></button>
-            </div>
-          </article>
-
+           <% } %>
         </div>
 
         <!-- <div class="surface-card request-card">
@@ -205,7 +120,7 @@
           <button type="button" class="btn btn-primary">Request a Subject</button>
         </div> -->
       </div>
-        <% } %>
+       
     </section>
   </main>
 
