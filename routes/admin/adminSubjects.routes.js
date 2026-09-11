@@ -35,6 +35,7 @@ router.get("/new", async (req, res) => {
     year
   });
 });
+
 router.post("/", async (req, res) => {
   try {
     const { name, icon, description, branch, year } = req.body;
