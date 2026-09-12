@@ -200,6 +200,10 @@ app.use('/admin/module',adminResource)
 const dashboard = require("./routes/admin/dasboard.routes");
 app.use('/admin/dashboard',dashboard);
 
+// pro and pro plus page 
+
+const pro = require("./routes/proandplus.routes");
+app.use("/",pro)
 
 // user 
 // =====================================================
