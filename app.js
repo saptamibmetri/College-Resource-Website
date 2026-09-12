@@ -140,6 +140,13 @@ async function main() {
   await mongoose.connect(dburl);
 }
 
+app.get("/terms", (req, res) => {
+  res.render("terms.ejs");
+});
+
+app.get("/privacy", (req, res) => {
+  res.render("privacy.ejs");
+});
 
 
 // user.routes.js
