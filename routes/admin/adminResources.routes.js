@@ -9,7 +9,6 @@ const upload = require("../../middleware/upload");
 const cloudinary = require("../../cloudinary");
 
 const { isLoggedIn, isAdmin } = require("../../middleware/auth");
-
 router.use(isLoggedIn, isAdmin);
 
 /* ===========================================
@@ -80,9 +79,6 @@ router.post(
     }
   }
 );
-
-
-
 
 
 /* ===========================================

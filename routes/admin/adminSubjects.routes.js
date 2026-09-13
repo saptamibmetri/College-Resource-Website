@@ -9,39 +9,43 @@ router.use(isLoggedIn, isAdmin );
 
 
 router.get("/", async (req, res) => {
-  const { branch, year } = req.query;
+  const { branch, year , semester } = req.query;
 
   let filter = {};
 
   if (branch) filter.branch = branch;
   if (year) filter.year = year;
+  if (semester) filter.semester = semester;
 
   const subjects = await Subject.find(filter);
 
-  res.render("admin/adminSub.ejs", { subjects, branch, year });
+  res.render("admin/adminSub.ejs", { subjects, branch, year , semester });
 });
+
 router.get("/new", async (req, res) => {
-  const { branch, year } = req.query;
+  const { branch, year, semester } = req.query;
 
   let filter = {};
   if (branch) filter.branch = branch;
   if (year) filter.year = year;
+  if (semester) filter.semester = semester;
 
   const subjects = await Subject.find(filter).sort({ year: 1 });
 
   res.render("admin/newsubject.ejs", {
     subjects,
     branch,
-    year
+    year,
+    semester
   });
 });
 
+
 router.post("/", async (req, res) => {
   try {
-    const { name, icon, description, branch, year } = req.body;
+    const { name, icon, description, branch, year, semester } = req.body;
 
-    // ✅ Basic validation
-    if (!name || !branch || !year || !description) {
+    if (!name || !branch || !year || !semester || !description) {
       return res.status(400).send("All fields are required");
     }
 
@@ -50,7 +54,8 @@ router.post("/", async (req, res) => {
       icon,
       description,
       branch,
-      year
+      year,
+      semester
     });
 
     await newSubject.save();
@@ -58,12 +63,9 @@ router.post("/", async (req, res) => {
     res.redirect("/admin/subject");
   } catch (error) {
     console.log(error);
-
-    // ✅ Handle duplicate error (important because of unique index)
     if (error.code === 11000) {
       return res.send("Subject already exists for this branch & year");
     }
-
     res.status(500).send("Server Error");
   }
 });
@@ -77,9 +79,9 @@ router.get("/:id/edit", async(req,res)=>{
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, icon, description, branch, year } = req.body;
+    const { name, icon, description, branch, year, semester } = req.body;
 
-    if (!name || !branch || !year || !description) {
+    if (!name || !branch || !year || !semester || !description) {
       return res.status(400).send("All fields are required");
     }
 
@@ -88,7 +90,8 @@ router.put("/:id", async (req, res) => {
       icon,
       description,
       branch,
-      year
+      year,
+      semester
     });
 
     res.redirect("/admin/subject");

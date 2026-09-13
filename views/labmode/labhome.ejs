@@ -566,10 +566,10 @@ h1, h2, h3, h4 {
         Every practical, in one place. Codes, explained properly, your own handwritten notes, and the viva questions that actually get asked.
       </p>
       <div class="hero-ctas" id="hero-ctas">
-        <a class="btn btn-primary" href="https://drive.google.com/file/d/REPLACE_WITH_YOUR_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">
-          View the sneak peek
+        <a class="btn btn-primary" href="#pdf"  rel="noopener">
+          See what's coming
         </a>
-        <a class="btn btn-ghost" href="#pillars">See what's coming</a>
+        <!-- <a class="btn btn-ghost" href="#pillars">See what's coming</a> -->
       </div>
       <p class="hero-footnote" id="hero-footnote">launching_in: a few days · preview requires no sign-up</p>
     </div>
@@ -629,7 +629,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <section class="final-cta">
+  <section class="final-cta" id="pdf">
     <div class="final-cta-inner">
       <h2>Get the early look</h2>
       <p>The full breakdown of Lab Mode is in a short PDF — no sign-up, just a peek.</p>
@@ -645,14 +645,7 @@ h1, h2, h3, h4 {
  <%- include("../includes/footer.ejs") %>
 
   <script>
-    // This page never renders its own theme toggle — your navbar include
-    // owns that. All this does is make sure the page still looks right
-    // if it's ever previewed on its own (e.g. opening the .ejs snippet
-    // directly, before your navbar/footer includes are wired in).
-    //
-    // It checks for a 'dark' class on either <html> or <body>, since
-    // different navbar implementations toggle one or the other — then
-    // falls back to the OS-level preference only if neither is set.
+    
     (function () {
       const alreadyThemed =
         document.documentElement.classList.contains('dark') ||
@@ -688,4 +681,4 @@ h1, h2, h3, h4 {
   </script>
 
 </body>
-</html>
+</html> 

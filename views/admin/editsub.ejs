@@ -64,6 +64,21 @@
 
   </select>
 
+
+  <!-- 🔥 Semester Dropdown -->
+<label>Semester</label>
+<select name="semester" required>
+<option value="">Select Semester</option>
+
+<option value="1" <%= subject.semester == 1 ? "selected" : "" %>>Semester 1</option>
+<option value="2" <%= subject.semester == 2 ? "selected" : "" %>>Semester 2</option>
+<option value="3" <%= subject.semester == 3 ? "selected" : "" %>>Semester 3</option>
+<option value="4" <%= subject.semester == 4 ? "selected" : "" %>>Semester 4</option>
+<option value="5" <%= subject.semester == 5 ? "selected" : "" %>>Semester 5</option>
+<option value="6" <%= subject.semester == 6 ? "selected" : "" %>>Semester 6</option>
+
+</select>
+
   <label>Icon (Emoji)</label>
   <input 
     type="text" 

@@ -14,25 +14,17 @@ router.get(
   async (req, res) => {
 
     try {
-
-      console.log("SESSION:", req.session);
-
       const user = await User.findById(req.session.userId);
-
-      
 
       if (!user) {
         return res.redirect("/login");
       }
 
-    
-
       const subjects = await Subject.find({
         branch: user.branch,
-        year: user.year
+        year: user.year,
+        semester: user.semester
       });
-
-   
 
       res.render("subjects/index", {
         subjects,
@@ -47,7 +39,5 @@ router.get(
     }
   }
 );
-
-
 
 module.exports = router;

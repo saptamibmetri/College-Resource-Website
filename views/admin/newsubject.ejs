@@ -24,7 +24,7 @@
     <h2>➕ Add New Subject</h2>
     <p class="muted">Create a new subject category for resources.</p>
 
-    <form action="/admin/subject" method="POST" class="form">
+  <form action="/admin/subject" method="POST" class="form">
 
   <label>Subject Name</label>
   <input type="text" name="name" placeholder="e.g. Computer Science" required>
@@ -51,6 +51,19 @@
     <option value="3">3rd Year</option>
     <option value="4">4th Year</option>
   </select>
+
+
+  <label>Semester</label>
+<select name="semester" required>
+<option value="">Select Semester</option>
+<option value="1">Semester 1</option>
+<option value="2">Semester 2</option>
+<option value="3">Semester 3</option>
+<option value="4">Semester 4</option>
+<option value="5">Semester 5</option>
+<option value="6">Semester 6</option>
+</select>
+
 
   <label>Icon (Emoji)</label>
   <input type="text" name="icon" placeholder="e.g. 💻">
@@ -89,6 +102,9 @@
     <option value="3" <%= year == 3 ? "selected" : "" %>>3rd Year</option>
     <option value="4" <%= year == 4 ? "selected" : "" %>>4th Year</option>
   </select>
+
+
+  
 
   <button class="filter-btn">Filter</button>
 
