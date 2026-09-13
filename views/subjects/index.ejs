@@ -27,32 +27,7 @@
 </head>
 <body>
 
-  <!-- ============================== HEADER ============================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="subjects.html" class="brand">
-        <span class="brand-name">NOTE<span class="text-gradient">X</span></span>
-        <span class="brand-tag">Study. Skill. Grow.</span>
-      </a>
-
-      <nav class="main-nav">
-        <a href="subjects.html" class="active">Subjects</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
-          </svg>
-        </button>
-        <button type="button" class="btn btn-primary btn-sm">Get Started</button>
-      </div>
-    </div>
-  </header>
+<%- include('../includes/navbar.ejs') %>
 
   <main>
     <!-- ============================== HERO ============================== -->
@@ -124,51 +99,9 @@
     </section>
   </main>
 
-  <!-- ============================== FOOTER ============================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand-name footer-brand">
-        NOTE<span class="text-gradient">X</span>
-        <span class="footer-brand-tag">Study. Skill. Grow.</span>
-      </div>
-      <p class="footer-copy">© 2026 NoteX. Built for your college community.</p>
-    </div>
-  </footer>
+  <%- include("../includes/footer.ejs") %>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var toggleBtn = document.getElementById("theme-toggle");
 
-      function isDark() {
-        return root.classList.contains("dark");
-      }
 
-      function applyLabel() {
-        if (!toggleBtn) return;
-        toggleBtn.setAttribute(
-          "aria-label",
-          isDark() ? "Switch to light mode" : "Switch to dark mode"
-        );
-        toggleBtn.classList.toggle("is-dark", isDark());
-      }
-
-      function setDark(dark) {
-        root.classList.toggle("dark", dark);
-        try {
-          localStorage.setItem("notex-theme", dark ? "dark" : "light");
-        } catch (e) {}
-        applyLabel();
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          setDark(!isDark());
-        });
-      }
-
-      applyLabel();
-    })();
-  </script>
 </body>
 </html>

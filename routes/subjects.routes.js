@@ -19,7 +19,7 @@ router.get(
 
       const user = await User.findById(req.session.userId);
 
-      console.log("USER:", user);
+      
 
       if (!user) {
         return res.redirect("/login");

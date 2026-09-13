@@ -212,6 +212,18 @@ app.use('/admin/dashboard',dashboard);
 const pro = require("./routes/proandplus.routes");
 app.use("/",pro)
 
+app.get("/proplus", (req, res) => {
+  res.render("proplus.ejs");
+});
+
+app.get("/skillmode", (req, res) => {
+  res.render("skillmode/skillhome");
+});
+
+app.get("/labmode", (req, res) => {
+  res.render("labmode/labhome");
+});
+
 // user 
 // =====================================================
 // FIREBASE AUTH ROUTES

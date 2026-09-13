@@ -8,8 +8,5 @@ router.get("/pro", (req, res) => {
 });
 
 // Pro Plus page — converted from src/routes/proplus.tsx
-router.get("/proplus", (req, res) => {
-  res.render("proplus.ejs");
-});
 
 module.exports = router;

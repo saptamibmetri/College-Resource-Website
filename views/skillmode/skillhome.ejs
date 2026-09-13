@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Mode — coming soon to NoteX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   NoteX — plain CSS design system (no Tailwind, no React)
+   ========================================================================= */
+
+:root {
+  --radius: 0.875rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --background: oklch(0.995 0.002 250);
+  --foreground: oklch(0.19 0.02 265);
+  --card: oklch(1 0 0);
+
+  --primary: oklch(0.53 0.19 268);
+  --primary-foreground: oklch(0.99 0.003 250);
+  --primary-glow: oklch(0.66 0.17 288);
+
+  --secondary: oklch(0.965 0.008 265);
+  --secondary-foreground: oklch(0.27 0.03 265);
+
+  --muted: oklch(0.965 0.008 265);
+  --muted-foreground: oklch(0.53 0.02 265);
+
+  --accent: oklch(0.955 0.02 280);
+  --accent-foreground: oklch(0.3 0.06 275);
+
+  --border: oklch(0.918 0.008 265);
+  --ring: oklch(0.53 0.19 268);
+
+  --study: oklch(0.6 0.14 158);
+  --study-foreground: oklch(0.99 0.003 250);
+  --study-soft: oklch(0.955 0.03 158);
+
+  --prepare: oklch(0.56 0.16 250);
+  --prepare-foreground: oklch(0.99 0.003 250);
+  --prepare-soft: oklch(0.955 0.03 250);
+
+  --grow: oklch(0.55 0.2 300);
+  --grow-foreground: oklch(0.99 0.003 250);
+  --grow-soft: oklch(0.955 0.035 300);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-surface: linear-gradient(180deg, oklch(0.99 0.008 280), oklch(1 0 0));
+  --gradient-hero: radial-gradient(
+    80% 60% at 50% 0%,
+    color-mix(in oklab, var(--primary) 14%, transparent),
+    transparent 70%
+  );
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.03 265 / 0.04), 0 8px 24px -12px oklch(0.2 0.03 265 / 0.12);
+  --shadow-lift: 0 2px 4px oklch(0.2 0.03 265 / 0.04), 0 24px 48px -20px oklch(0.2 0.03 265 / 0.22);
+  --shadow-glow: 0 20px 60px -24px color-mix(in oklab, var(--primary) 55%, transparent);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --card-bg: #ffffff;
+  --know-title: #087dcc;
+  --know-text: #64748b;
+
+  --limited-bg: #eef7ff;
+  --limited-border: #299eea;
+  --limited-accent: #087dcc;
+  --limited-title: #0f172a;
+  --limited-description: #64748b;
+  --limited-arrow-bg: rgba(8, 125, 204, 0.08);
+  --limited-shadow: rgba(8, 125, 204, 0.10);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+
+  --border: oklch(1 0 0 / 10%);
+  --ring: oklch(0.551 0.027 264.364);
+
+  --study: oklch(0.72 0.15 158);
+  --study-foreground: oklch(0.16 0.03 158);
+  --study-soft: oklch(0.24 0.04 158);
+
+  --prepare: oklch(0.72 0.13 250);
+  --prepare-foreground: oklch(0.16 0.03 250);
+  --prepare-soft: oklch(0.24 0.04 250);
+
+  --grow: oklch(0.72 0.17 300);
+  --grow-foreground: oklch(0.16 0.03 300);
+  --grow-soft: oklch(0.24 0.045 300);
+
+  --gradient-surface: linear-gradient(180deg, oklch(0.22 0.045 265), oklch(0.19 0.04 265));
+  --gradient-hero: radial-gradient(
+    80% 60% at 50% 0%,
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 70%
+  );
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -12px oklch(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.3), 0 24px 48px -20px oklch(0 0 0 / 0.6);
+  --card-bg: #0d172b;
+
+  --know-title: #52b8ff;
+  --know-text: #9fc2e2;
+
+  --limited-bg: #0b2035;
+  --limited-border: #299eea;
+  --limited-accent: #52b8ff;
+  --limited-title: #ffffff;
+  --limited-description: #9fc2e2;
+  --limited-shadow: rgba(82, 184, 255, 0.10);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-color: var(--border);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.surface-card {
+  background: var(--gradient-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+
+.tone-study { color: var(--study); }
+.tone-prepare { color: var(--prepare); }
+.tone-grow { color: var(--grow); }
+
+@keyframes notex-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: notex-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .animate-rise { animation: none; } }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.3rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+.eyebrow-grow { border-color: color-mix(in oklab, var(--grow) 30%, var(--border)); background: var(--grow-soft); color: var(--grow); }
+.eyebrow-study { border-color: color-mix(in oklab, var(--study) 30%, var(--border)); background: var(--study-soft); color: var(--study); }
+.eyebrow-prepare { border-color: color-mix(in oklab, var(--prepare) 30%, var(--border)); background: var(--prepare-soft); color: var(--prepare); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.btn-primary { background: var(--foreground); color: var(--background); }
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost { border-color: var(--border); background: transparent; color: var(--foreground); }
+.btn-ghost:hover { background: var(--muted); }
+
+/* ------------------------------- hero (vercel-style) ------------------------------ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 1.25rem 4rem;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 40%, transparent 90%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 40%, transparent 90%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; text-align: center; }
+
+.hero-title {
+  margin-top: 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.08;
+  font-weight: 700;
+}
+@media (min-width: 640px) { .hero-title { font-size: 3.25rem; } }
+
+.hero-sub {
+  margin: 1.25rem auto 0;
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.hero-ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+
+.hero-footnote {
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* ------------------------------ sections / dividers ------------------------------- */
+
+.section { padding: 3.5rem 1.25rem; border-top: 1px solid var(--border); }
+
+.section-heading { max-width: 36rem; margin: 0 auto; text-align: center; }
+.section-heading .kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.section-heading h2 { margin-top: 0.6rem; font-size: 1.625rem; font-weight: 600; }
+@media (min-width: 640px) { .section-heading h2 { font-size: 2rem; } }
+.section-heading p { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.65; color: var(--muted-foreground); }
+
+.pillars-grid { margin: 2.75rem auto 0; max-width: 72rem; display: grid; gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+@media (min-width: 768px) { .pillars-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.pillar-card {
+  padding: 1.75rem;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 768px) {
+  .pillar-card { border-top: none; border-left: 1px solid var(--border); }
+  .pillar-card:first-child { border-left: none; }
+}
+.pillar-card:first-child { border-top: none; }
+
+.pillar-icon { font-size: 1.375rem; }
+.pillar-eyebrow { margin-top: 1rem; }
+.pillar-title { margin-top: 0.875rem; font-size: 1.0625rem; font-weight: 600; }
+.pillar-body { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; color: var(--muted-foreground); }
+.pillar-tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag { border-radius: var(--radius-sm); background: var(--muted); padding: 0.2rem 0.55rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted-foreground); }
+
+/* ----------------------------- limited-edition bar ---------------------------------- */
+
+.limited-edition {
+  width: 100%;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--limited-border);
+  border-radius: var(--radius-lg);
+  background: var(--limited-bg);
+  transition: box-shadow 0.2s ease;
+}
+.limited-edition-icon {
+  width: 30px; height: 30px; min-width: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--limited-accent);
+  border-radius: 50%;
+  color: var(--limited-accent);
+  font-size: 14px;
+}
+.limited-edition-text { flex: 1; min-width: 0; }
+.limited-edition-text h3 { margin: 0 0 2px; color: var(--limited-title); font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+.limited-edition-text p { margin: 0; color: var(--limited-description); font-size: 0.8rem; line-height: 1.4; }
+.limited-edition-arrow {
+  width: 26px; height: 26px; min-width: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: var(--limited-accent);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.limited-edition-arrow svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.limited-edition:hover { box-shadow: 0 0 0 3px var(--limited-shadow); }
+.limited-edition:hover .limited-edition-arrow { background: var(--limited-arrow-bg); transform: translateX(2px); }
+
+/* --------------------------------- final cta ------------------------------------ */
+
+.final-cta { padding: 4rem 1.25rem; border-top: 1px solid var(--border); }
+.final-cta-inner { max-width: 34rem; margin: 0 auto; text-align: center; }
+.final-cta-inner h2 { font-size: 1.625rem; font-weight: 700; }
+@media (min-width: 640px) { .final-cta-inner h2 { font-size: 2.25rem; } }
+.final-cta-inner p { margin-top: 1rem; color: var(--muted-foreground); font-size: 0.9375rem; }
+.final-cta-btn { margin-top: 1.75rem; }
+.final-cta-footnote { margin-top: 0.875rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted-foreground); }
+
+/* ----------------------------- page-specific additions -------------------------- */
+
+.reminder-wrap { max-width: 44rem; margin: 2.75rem auto 0; }
+.site-footer { padding: 2rem 1.25rem 3rem; text-align: center; color: var(--muted-foreground); font-family: var(--font-mono); font-size: 0.7rem; border-top: 1px solid var(--border); }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+</style>
+</head>
+<body>
+
+  <!-- Navbar is provided by your site's includes — not part of this page -->
+
+  <%- include('../includes/navbar.ejs') %>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow eyebrow-grow animate-rise"><span class="eyebrow-dot" aria-hidden="true"></span>Skill Mode · Grow</span>
+      <h1 class="hero-title animate-rise delay-1">Skill Mode is warming up.</h1>
+      <p class="hero-sub animate-rise delay-2">
+        A few more days of tuning, then NoteX gets a new way to practice — built right into the app you already use.
+      </p>
+      <div class="hero-ctas animate-rise delay-3">
+        <a class="btn btn-primary" href="#pdf"  rel="noopener">
+          See what's coming
+        </a>
+        <!-- <a class="btn btn-ghost" href="#pillars"></a> -->
+      </div>
+      <p class="hero-footnote animate-rise delay-4">launching_in: a few days · preview requires no sign-up</p>
+    </div>
+  </section>
+
+  <section class="section" id="pillars">
+    <div class="container">
+      <div class="section-heading">
+        <span class="kicker">What's inside</span>
+        <h2>Three small additions, one bigger habit</h2>
+        <p>Skill Mode folds into how you already study — here's a first look.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">✏️</div>
+          <span class="eyebrow eyebrow-study pillar-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Study</span>
+          <h3 class="pillar-title">Practice reps</h3>
+          <p class="pillar-body">Short, repeatable drills that fit between classes instead of one long session.</p>
+          <div class="pillar-tags"><span class="tag">daily</span><span class="tag">bite-sized</span></div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">🎯</div>
+          <span class="eyebrow eyebrow-prepare pillar-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Prepare</span>
+          <h3 class="pillar-title">Guided hints</h3>
+          <p class="pillar-body">Stuck on a step? Skill Mode nudges you forward instead of just showing the answer.</p>
+          <div class="pillar-tags"><span class="tag">adaptive</span><span class="tag">no spoilers</span></div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">📈</div>
+          <span class="eyebrow eyebrow-grow pillar-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Grow</span>
+          <h3 class="pillar-title">Skill tracking</h3>
+          <p class="pillar-body">Watch specific skills level up over time, not just an overall score.</p>
+          <div class="pillar-tags"><span class="tag">visual</span><span class="tag">per-topic</span></div>
+        </div>
+      </div>
+
+      <div class="reminder-wrap">
+        <a class="limited-edition" href="https://drive.google.com/file/d/REPLACE_WITH_YOUR_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">
+          <div class="limited-edition-icon" aria-hidden="true">⏳</div>
+          <div class="limited-edition-text">
+            <h3>Stay tuned</h3>
+            <p>Skill Mode is only a few days out — take an early peek at what's inside.</p>
+          </div>
+          <div class="limited-edition-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="pdf">
+    <div class="final-cta-inner">
+      <h2>Get the early look</h2>
+      <p>The full breakdown of Skill Mode is in a short PDF — no sign-up, just a peek.</p>
+      <div class="final-cta-btn">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/REPLACE_WITH_YOUR_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">
+          Open the PDF
+        </a>
+      </div>
+      <p class="final-cta-footnote">hosted_on: google_drive</p>
+    </div>
+  </section>
+
+  
+ <%- include("../includes/footer.ejs") %>
+  <script>
+    // This page reads whatever '.dark' class your site's own navbar/include
+    // applies to <html> or <body>. As a standalone fallback (e.g. previewing
+    // this file on its own), it falls back to the OS-level preference once.
+    if (!document.documentElement.classList.contains('dark') &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>

@@ -2,44 +2,39 @@
    NoteX — Module Resources (self-contained: includes navbar + footer styles)
    Light theme = default (:root). Dark theme = html.dark override,
    toggled by #themeToggle / /js/theme.js, same as the rest of the site.
-
-   Color tokens below are re-mapped 1:1 onto subjects.css's oklch design
-   system (--background, --foreground, --primary, --muted, --border, etc.)
-   so this page shares the exact same palette as the rest of the site.
    ========================================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
-  /* LIGHT (default) — matched to subjects.css :root tokens */
-  --bg: oklch(0.995 0.002 250);                 /* subjects --background */
-  --bg-translucent: oklch(0.995 0.002 250 / 0.8);
-  --bg-glow: radial-gradient(60% 45% at 50% -5%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%);
+  /* LIGHT (default) */
+  --bg: #f7f6fb;
+  --bg-translucent: rgba(247, 246, 251, 0.8);
+  --bg-glow: radial-gradient(60% 45% at 50% -5%, rgba(124, 108, 240, 0.10), transparent 70%);
 
-  --surface-solid: oklch(1 0 0);                /* subjects --card */
-  --card-grad-1: oklch(1 0 0);                  /* subjects --card */
-  --card-grad-2: oklch(0.955 0.02 280);         /* subjects --accent */
-  --border: color-mix(in oklab, var(--primary) 20%, transparent); /* subjects eyebrow-primary border tint */
-  --border-soft: oklch(0.918 0.008 265);        /* subjects --border */
-  --muted-bg: oklch(0.965 0.008 265);           /* subjects --muted */
+  --surface-solid: #ffffff;
+  --card-grad-1: #ffffff;
+  --card-grad-2: #f9f8fd;
+  --border: rgba(90, 70, 220, 0.14);
+  --border-soft: rgba(20, 20, 40, 0.08);
+  --muted-bg: rgba(20, 20, 40, 0.04);
 
-  --text: oklch(0.19 0.02 265);                 /* subjects --foreground */
-  --text-muted: oklch(0.53 0.02 265);           /* subjects --muted-foreground */
-  --text-faint: oklch(0.68 0.02 265);           /* lighter step of --muted-foreground */
+  --text: #16151f;
+  --text-muted: #5f5c78;
+  --text-faint: #8b889e;
 
-  --primary: oklch(0.53 0.19 268);              /* subjects --primary */
-  --primary-glow: oklch(0.66 0.17 288);         /* subjects --primary-glow */
-  --primary-soft: color-mix(in oklab, var(--primary) 10%, transparent);
-  --primary-strong: oklch(0.46 0.19 268);       /* darker step of --primary, for hovers */
-  --on-primary: oklch(0.99 0.003 250);          /* subjects --primary-foreground */
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow)); /* subjects --gradient-primary */
+  --primary: #7c6cf0;
+  --primary-soft: rgba(124, 108, 240, 0.10);
+  --primary-strong: #6a58e0;
+  --on-primary: #ffffff;
+  --gradient-primary: linear-gradient(135deg, #7c6cf0, #a78bfa);
 
   --youtube: #e11d2e;
   --youtube-soft: rgba(225, 29, 46, 0.08);
   --on-youtube: #c81326;
 
-  --shadow-card: 0 1px 1px oklch(0.2 0.03 265 / 0.04), 0 20px 40px -28px oklch(0.2 0.03 265 / 0.14); /* subjects --shadow-soft */
-  --modal-backdrop: oklch(0.2 0.03 265 / 0.5);
+  --shadow-card: 0 1px 1px rgba(20, 20, 40, 0.03), 0 20px 40px -28px rgba(20, 20, 40, 0.16);
+  --modal-backdrop: rgba(20, 18, 32, 0.5);
 
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -50,35 +45,34 @@
 }
 
 html.dark {
-  /* DARK — matched to subjects.css .dark tokens */
-  --bg: oklch(0.129 0.042 264.695);             /* subjects --background */
-  --bg-translucent: oklch(0.129 0.042 264.695 / 0.8);
-  --bg-glow: radial-gradient(60% 45% at 50% -5%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 70%);
+  /* DARK */
+  --bg: #060710;
+  --bg-translucent: rgba(6, 7, 16, 0.8);
+  --bg-glow: radial-gradient(60% 45% at 50% -5%, rgba(124, 108, 240, 0.16), transparent 70%);
 
-  --surface-solid: oklch(0.208 0.042 265.755);  /* subjects --card */
-  --card-grad-1: oklch(0.24 0.045 265.755);
-  --card-grad-2: oklch(0.185 0.04 265.755);
-  --border: oklch(1 0 0 / 10%);                 /* subjects --border */
-  --border-soft: oklch(1 0 0 / 7%);
-  --muted-bg: oklch(0.279 0.041 260.031);       /* subjects --muted */
+  --surface-solid: #0e0f1a;
+  --card-grad-1: rgba(20, 21, 36, 0.85);
+  --card-grad-2: rgba(9, 10, 18, 0.85);
+  --border: rgba(148, 138, 255, 0.16);
+  --border-soft: rgba(148, 138, 255, 0.1);
+  --muted-bg: rgba(255, 255, 255, 0.06);
 
-  --text: oklch(0.984 0.003 247.858);           /* subjects --foreground */
-  --text-muted: oklch(0.704 0.04 256.788);      /* subjects --muted-foreground */
-  --text-faint: oklch(0.5 0.03 260);
+  --text: #eceaf5;
+  --text-muted: #9a97b3;
+  --text-faint: #6b6884;
 
-  --primary: oklch(0.72 0.13 270);              /* purple accent, tuned dark version of subjects hue 268 */
-  --primary-glow: oklch(0.8 0.12 290);
-  --primary-soft: color-mix(in oklab, var(--primary) 16%, transparent);
-  --primary-strong: oklch(0.8 0.11 272);
-  --on-primary: oklch(0.16 0.03 265);
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --primary: #7c6cf0;
+  --primary-soft: rgba(124, 108, 240, 0.14);
+  --primary-strong: #9d8ffb;
+  --on-primary: #0a0b14;
+  --gradient-primary: linear-gradient(135deg, #9d8ffb, #c4b5fd);
 
   --youtube: #f04446;
   --youtube-soft: rgba(240, 68, 70, 0.12);
   --on-youtube: #ff8a8b;
 
-  --shadow-card: 0 1px 1px oklch(0 0 0 / 0.3), 0 20px 40px -24px oklch(0 0 0 / 0.55); /* subjects --shadow-lift */
-  --modal-backdrop: oklch(0.1 0.02 265 / 0.82);
+  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.2), 0 20px 40px -24px rgba(0, 0, 0, 0.65);
+  --modal-backdrop: rgba(4, 4, 10, 0.82);
 }
 
 * {

@@ -43,7 +43,6 @@ router.post("/login", async (req, res) => {
         name: name || "",
       });
 
-      // console.log("✅ New User Created:", user);
     } else {
       // Update name if provided and not already saved
       if (name && !user.name) {

@@ -1,63 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyHub</title>
-  <link rel="stylesheet" href="/css/navbar.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NoteX</title>
+<link rel="stylesheet" href="/css/navbar.css" />
 </head>
 <body>
 
-  <nav class="navbar">
-  <div class="nav-left">
-  <a href="/" class="nav-home-link">
-    🎓 <span class="logonav">NoteX</span>
-  </a>
-</div>
-  <!-- NAV LINKS -->
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/home">Home</a></li>
-    <li><a href="/subject">Subjects</a></li>
-     <% if (!currentUser) { %>
-      <li><a href="/login">Login</a></li>
-      <li><a href="/signup">Signup</a></li>
-      <% }else { %>
-        <li><a href="/logout">Logout</a></li>
-      <% } %> %>
+<header class="site-header">
+<div class="header-inner">
+<a href="/" class="brand">
+<span class="brand-name">NOTE<span class="text-gradient">X</span></span>
+<span class="brand-tag">Study. Skill. Grow.</span>
+</a>
 
-    <!-- MOBILE LOGIN / LOGOUT -->
-    <li class="mobile-auth">
-      <% if (!currentUser) { %>
-        <a href="/login" class="admin-btn">Login</a>
-       
-      <% } else { %>
-        <a href="/logout" class="admin-btn">Logout</a>
-      <% } %>
-    </li>
-  </ul>
+<nav class="main-nav">
+<a href="/" class="active">Home</a>
+<a href="/subject">Subjects</a>
+<a href="/labmode">Lab-Mode</a>
+<a href="/pro">Pro</a>
+<a href="/proplus">Pro Plus</a>
+<a href="/skillmode">Skill-Mode</a>
 
-  <!-- DESKTOP LOGIN / LOGOUT -->
-  <div class="nav-right">
-    <% if (!currentUser) { %>
-      <a href="/login" class="admin-btn">Login</a>
-      
-    <% } else { %>
-      <a href="/logout" class="admin-btn">Logout</a>
-    <% } %>
-  </div>
-
-  <!-- HAMBURGER -->
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 </nav>
 
+<div class="header-actions">
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch theme">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+</svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+</svg>
+</button>
+<a href="/login" class="btn btn-primary btn-sm cta-desktop">Get Started</a>
+<button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
+</div>
+</header>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById("navLinks").classList.toggle("show");
+<script>
+// Inline theme toggle — no external /js/theme.js dependency for this page.
+// Dark mode is the default; only an explicit "light" choice in storage switches it off.
+  (function () {
+var root = document.documentElement;
+var stored = null;
+try { stored = window.localStorage.getItem("notex-theme"); } catch (e) {}
+if (stored === "light") {
+  root.classList.remove("dark");
+} else {
+  root.classList.add("dark");
+}
+
+var btn = document.getElementById("themeToggle");
+if (btn) {
+if (root.classList.contains("dark")) btn.classList.add("is-dark");
+
+btn.addEventListener("click", function () {
+var isDark = root.classList.toggle("dark");
+btn.classList.toggle("is-dark", isDark);
+try { window.localStorage.setItem("notex-theme", isDark ? "dark" : "light"); } catch (e) {}
+      });
     }
+  })();
 
-    
-  </script>
+// Mobile menu toggle
+  (function () {
+var menuBtn = document.getElementById("menuToggle");
+var nav = document.querySelector(".main-nav");
+if (menuBtn && nav) {
+menuBtn.addEventListener("click", function () {
+var open = nav.classList.toggle("show");
+menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+menuBtn.textContent = open ? "✕" : "☰";
+      });
+    }
+  })();
+</script>
 
 </body>
 </html>

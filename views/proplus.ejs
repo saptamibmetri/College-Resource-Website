@@ -30,37 +30,7 @@
 </script>
 </head>
 <body>
-
-  <!-- ============================== HEADER ============================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-name">NOTE<span class="text-gradient">X</span></span>
-        <span class="brand-tag">Study. Skill. Grow.</span>
-      </a>
-
-      <nav class="main-nav">
-        <a href="index.html">Home</a>
-        <a href="pro.html">Pro</a>
-        <a href="proplus.html" class="active">Pro Plus</a>
-        <a href="index.html#pricing">Pricing</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
-          </svg>
-        </button>
-        <a href="#" class="btn btn-primary btn-sm">Get Started</a>
-      </div>
-    </div>
-  </header>
-
+<%- include("includes/navbar.ejs") %>
   <main>
 
     <!-- ============================== HERO ============================== -->
@@ -79,7 +49,7 @@
         </p>
         <div class="hero-ctas animate-rise">
           <button type="button" class="btn btn-tone btn-tone-grow">Start Growing — ₹149/month</button>
-          <a href="pro.html" class="btn btn-ghost">Just need exam prep? See Pro</a>
+          <a href="/pro" class="btn btn-ghost">Just need exam prep? See Pro</a>
         </div>
         <p class="hero-footnote">₹149/month· Cancel anytime.</p>
       </div>
@@ -181,6 +151,8 @@
       
     </section>
 
+  
+
     <!-- ============================== HACKATHONS ============================== -->
     <section class="section section-tint-grow">
       <div class="container">
@@ -220,88 +192,7 @@
       </div>
     </section>
 
-    <!-- ============================== STARTUPS ============================== -->
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow eyebrow-grow">Startup Builder</span>
-          <h2>Have a startup idea? Build it here.</h2>
-          <p>
-            From "what if" to "we launched" — Pro Plus gives you the people, the process and the
-            push to actually start.
-          </p>
-        </div>
-        <div class="proplus-grid">
 
-          <div class="surface-card proplus-card">
-            <div class="proplus-icon">🤝</div>
-            <h3 class="proplus-title">Find co-founders</h3>
-            <p class="proplus-body">Match with students who complement your skills — technical, design, business — inside your own college and beyond.</p>
-          </div>
-
-          <div class="surface-card proplus-card">
-            <div class="proplus-icon">🛠️</div>
-            <h3 class="proplus-title">Build your MVP</h3>
-            <p class="proplus-body">Turn your idea into a minimum viable product using the project tracks, with milestone reviews from mentors.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== SKILL TRACKS ============================== -->
-    <section class="section section-secondary">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Skill tracks with real outcomes.</h2>
-          <p>
-            Structured paths with projects at every level — so you finish with proof of skill, not
-            just certificates.
-          </p>
-        </div>
-        <div class="track-grid">
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">🌐</div>
-            <h3 class="feature-title">Web Development</h3>
-            <p class="feature-body">HTML to full-stack — React, Node, databases, deployment. Ship 4 portfolio projects.</p>
-          </div>
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">📱</div>
-            <h3 class="feature-title">App Development</h3>
-            <p class="feature-body">Flutter &amp; React Native tracks. Build and publish a real app to the store.</p>
-          </div>
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">🤖</div>
-            <h3 class="feature-title">AI &amp; Machine Learning</h3>
-            <p class="feature-body">Python, ML fundamentals, LLM apps and Kaggle-style projects with datasets.</p>
-          </div>
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">🔌</div>
-            <h3 class="feature-title">IoT &amp; Embedded</h3>
-            <p class="feature-body">Sensors, microcontrollers and cloud dashboards — hardware skills that stand out.</p>
-          </div>
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">🎨</div>
-            <h3 class="feature-title">UI/UX Design</h3>
-            <p class="feature-body">Figma, design systems and case-study building for a design-ready portfolio.</p>
-          </div>
-
-          <div class="surface-card track-card">
-            <div class="feature-icon feature-icon-grow">📈</div>
-            <h3 class="feature-title">DSA &amp; Placements</h3>
-            <p class="feature-body">Structured DSA paths, company-wise question sets and mock interviews.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== COMPARISON ============================== -->
     <section class="section">
       <div class="container">
         <div class="section-heading">
@@ -381,6 +272,88 @@
       </div>
     </section>
 
+  
+
+    <!-- ============================== SKILL TRACKS ============================== -->
+    <section class="section section-secondary">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Skill tracks with real outcomes.</h2>
+          <p>
+            Structured paths with projects at every level — so you finish with proof of skill, not
+            just certificates.
+          </p>
+        </div>
+        <div class="track-grid">
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">🌐</div>
+            <h3 class="feature-title">Web Development</h3>
+            <p class="feature-body">HTML to full-stack — React, Node, databases, deployment. Ship 4 portfolio projects.</p>
+          </div>
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">📱</div>
+            <h3 class="feature-title">App Development</h3>
+            <p class="feature-body">Flutter &amp; React Native tracks. Build and publish a real app to the store.</p>
+          </div>
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">🤖</div>
+            <h3 class="feature-title">AI &amp; Machine Learning</h3>
+            <p class="feature-body">Python, ML fundamentals, LLM apps and Kaggle-style projects with datasets.</p>
+          </div>
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">🔌</div>
+            <h3 class="feature-title">IoT &amp; Embedded</h3>
+            <p class="feature-body">Sensors, microcontrollers and cloud dashboards — hardware skills that stand out.</p>
+          </div>
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">🎨</div>
+            <h3 class="feature-title">UI/UX Design</h3>
+            <p class="feature-body">Figma, design systems and case-study building for a design-ready portfolio.</p>
+          </div>
+
+          <div class="surface-card track-card">
+            <div class="feature-icon feature-icon-grow">📈</div>
+            <h3 class="feature-title">DSA &amp; Placements</h3>
+            <p class="feature-body">Structured DSA paths, company-wise question sets and mock interviews.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow eyebrow-grow">Startup Builder</span>
+          <h2>Have a startup idea? Build it here.</h2>
+          <p>
+            From "what if" to "we launched" — Pro Plus gives you the people, the process and the
+            push to actually start.
+          </p>
+        </div>
+        <div class="proplus-grid">
+
+          <div class="surface-card proplus-card">
+            <div class="proplus-icon">🤝</div>
+            <h3 class="proplus-title">Find co-founders</h3>
+            <p class="proplus-body">Match with students who complement your skills — technical, design, business — inside your own college and beyond.</p>
+          </div>
+
+          <div class="surface-card proplus-card">
+            <div class="proplus-icon">🛠️</div>
+            <h3 class="proplus-title">Build your MVP</h3>
+            <p class="proplus-body">Turn your idea into a minimum viable product using the project tracks, with milestone reviews from mentors.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== FINAL CTA ============================== -->
     <section class="final-cta section-tint-grow">
       <div class="final-cta-inner">
@@ -395,18 +368,12 @@
       </div>
     </section>
 
+    <%- include("includes/footer.ejs") %>
+
   </main>
 
   <!-- ============================== FOOTER ============================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand-name footer-brand">
-        NOTE<span class="text-gradient">X</span>
-        <span class="footer-brand-tag">Study. Skill. Grow.</span>
-      </div>
-      <p class="footer-copy">© 2026 NoteX. Built for students, by students.</p>
-    </div>
-  </footer>
+  
 
   <script>
     (function () {
