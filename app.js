@@ -25,30 +25,7 @@ const flash = require("connect-flash");
 
 const  dburl = process.env.ATLAS_URL
 
-// const store = MongoStore.create({
-//   mongoUrl:  process.env.ATLAS_URL,                 // MUST match mongoose URL
-//   crypto: {
-//     secret: process.env.SESSION_SECRET, // optional encryption
-//   },
-//   collectionName: "sessions",
-//   touchAfter: 24 * 3600 // seconds
-// });
 
-
-// store.on("error", (e) => {
-//     console.log("SESSION STORE ERROR", e);
-// });
-
-// const sessionOptions = {
-//   store,
-//   secret: process.env.SESSION_SECRET, // 🔑 your secret key
-//   resave: false,               // don't save session if unmodified
-//   saveUninitialized: true,     // save new sessions
-//   cookie: {
-//     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
-//     httpOnly: true,                  // can't be accessed by JS on client        
-//   }
-// };
 
 
 
